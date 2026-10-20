@@ -2,7 +2,7 @@
 
 This repository collects the code needed to rerun the current J/psi + D* template fit,
 its efficiency-response systematics, and the mixed-event cross-check from the
-inputs already stored in Joao's CERN area. It also preserves the active upstream
+recorded CERN inputs. It also preserves the active upstream
 efficiency and mixing-production code. Other physics projects are outside its scope.
 
 Start with **[the reproduction guide](docs/REPRODUCE.md)**. It explains the
@@ -11,15 +11,22 @@ physics goal, each program, the input contracts, and the exact execution order.
 ## Run on lxplus
 
 ```bash
-cd /afs/cern.ch/user/j/jgomespi/private/workspace/JPsiDstar
+mkdir -p "$HOME/workspace"
+cd "$HOME/workspace"
 git clone https://github.com/jgomespi/JPsiDstar_Run2.git
 cd JPsiDstar_Run2
-bash scripts/run_lxplus.sh nominal --run-dir runs/nominal_001
+python3 scripts/check_cern_access.py --paths config/paths.lxplus.json \
+  --output logs/cern_access.json
 ```
 
-The command checks the recorded environment and inputs, executes the nominal
-analysis using the included efficiency covariance bundle, rebuilds the mixing
-cache, and validates the saved results. Each attempt needs a new run directory.
+This first command tests the caller's access without the analysis Python stack.
+The recorded profile points to Joao's inputs; access by other CMS accounts is
+still unverified. The original private AFS code directories are closed to other
+ordinary accounts, and are not required by the checkout. Follow
+**[CERN access and input storage](docs/CERN_ACCESS.md)** before running physics.
+Select `JPSIDSTAR_PYTHON` explicitly and pass the verified profile with `--paths`.
+The nominal run uses the included covariance bundle, rebuilds the mixing cache,
+and validates saved results. Each attempt needs a new run directory.
 The code and reference files are included here; event files remain on CERN
 storage. This repository is private; cloning requires GitHub access and an
 authenticated Git connection. See the guide for runtime requirements and
@@ -29,10 +36,11 @@ input access.
 
 | Task | Entry point |
 |---|---|
-| Verify the actual analysis Python | `bash scripts/run_lxplus.sh environment` |
-| Check frozen inputs and the 772-file mixing pool | `bash scripts/run_lxplus.sh preflight` |
-| Rerun the final notebook using the frozen covariance bundle | `bash scripts/run_lxplus.sh nominal` |
-| Regenerate efficiency-response covariances and rerun the final notebook | `bash scripts/run_lxplus.sh all` |
+| Check CERN reads without physics imports | `python3 scripts/check_cern_access.py --paths PROFILE --output NEW_REPORT.json` |
+| Verify the selected analysis Python | `bash scripts/run_lxplus.sh environment --paths PROFILE` |
+| Check frozen inputs and the 772-file mixing pool | `bash scripts/run_lxplus.sh preflight --paths PROFILE` |
+| Rerun the final notebook using the frozen covariance bundle | `bash scripts/run_lxplus.sh nominal --paths PROFILE` |
+| Regenerate efficiency-response covariances and rerun the final notebook | `bash scripts/run_lxplus.sh all --paths PROFILE` |
 | Rebuild the upstream mixing job area, without submitting | `scripts/materialize_mixing_inputs.py` |
 
 Every analysis execution creates a new directory under `runs/`. Event ROOT files,

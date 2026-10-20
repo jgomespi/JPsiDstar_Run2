@@ -31,10 +31,11 @@ to it, and Git on lxplus must have an authenticated HTTPS or SSH connection.
 CERN storage access is a separate requirement. No GitHub credential is
 included in this repository.
 
-Create a separate checkout alongside the existing analysis directories:
+Create a separate checkout in your own workspace:
 
 ```bash
-cd /afs/cern.ch/user/j/jgomespi/private/workspace/JPsiDstar
+mkdir -p "$HOME/workspace"
+cd "$HOME/workspace"
 git clone https://github.com/jgomespi/JPsiDstar_Run2.git
 cd JPsiDstar_Run2
 git rev-parse HEAD
@@ -48,9 +49,11 @@ Use the connection configured for the account running the analysis.
 
 Record the commit used for each run. A clean checkout identifies the source
 version without local changes. This repository includes the selected efficiency
-implementation; a second code checkout is not needed. The original CERN
-production areas remain the input locations. See [REPOSITORY.md](REPOSITORY.md)
-for the history and versioning policy.
+implementation; a second code checkout is not needed. The recorded EOS inputs
+remain external dependencies; the original private AFS code directories are not
+needed after checkout. Read [CERN_ACCESS.md](CERN_ACCESS.md) and test access from
+the account that will run the analysis. See [REPOSITORY.md](REPOSITORY.md) for
+the history and versioning policy.
 
 ## Programs and their responsibilities
 
@@ -58,8 +61,9 @@ for the history and versioning policy.
 |---|---|---|---|
 | `analysis/nominal.ipynb` | Build efficiency-corrected SPS/DPS shapes; fit f_DPS; run the mixed-event extraction; make figures | 18 frozen ROOT inputs, efficiency covariances, 772 Coffea files | Profile, post-fit projections, GOF toys, DD uncertainties, final comparison, template-based sigma_eff |
 | `analysis/efficiency_systematics.ipynb` | Measure sensitivity to response year and efficiency-map binning | The same data/MC ROOT files and final 2017/2018 maps | Year, binning and total 16-by-16 shape covariances plus a JSON description |
-| `scripts/run_reproduction.py` | Set paths, check inputs, allocate new outputs and execute stages | `config/paths.lxplus.json` | Input/environment records, logs, executed notebook copies and run status |
+| `scripts/run_reproduction.py` | Set paths, check inputs, allocate new outputs and execute stages | Explicit `--paths` profile | Input/environment records, logs, executed notebook copies and run status |
 | `scripts/execute_notebook_stdlib.py` | Execute every code cell in notebook order with one shared Python namespace | One selected notebook | Executed or partial notebook and the failing cell on error |
+| `scripts/check_cern_access.py` | Check actual reads without physics imports | Explicit input profile, frozen ROOT manifest and mixing catalog | Identity, ROOT hashes, all 772 read results, runtime read checks and size inventory |
 | `scripts/capture_environment.py` | Record the interpreter, import results and installed package versions | The Python actually running it | `environment.json` |
 | `scripts/validate_reproduction.py` | Compare saved results with the explicit historical or complete-mixing reference; check mixing completeness and DD normalization | One nominal output directory and `--mixing-reference` | A separate `reproduction_validation_historical.json` or `reproduction_validation_rebuilt_772.json` |
 | `efficiency/nanoAODplus_efficiency.py` | Produce component/year differential efficiency payloads | Configured NanoAOD samples and calibration files | ROOT histograms, raw weighted sums and input manifests |
@@ -70,45 +74,53 @@ The older `template_fit.py`, notebook generator, KDE alternatives, alternative
 fit configurations and historical scan scripts are not needed by these selected
 notebooks and are excluded.
 
-## Verify the interpreter before running physics
+## Verify access and the interpreter before running physics
 
-The collected `startup.sh` points to this candidate interpreter:
-
-```text
-/eos/user/j/jgomespi/.mamba-jpsidstar/envs/python310-jpsidstar/bin/python
-```
-
-On 19 October 2026, the first packaged lxplus execution verified this interpreter
-as Python 3.10.20 and successfully imported all required packages. The observed
-versions are recorded in `reference/lxplus_first_attempt_20261019.json`, including
-NumPy 1.22.4, Matplotlib 3.5.0, Coffea 0.7.7 and Awkward 1.7.0. Each new execution
-still captures its own environment: notebook kernel metadata is insufficient to
-define the runtime.
+First run the standard-library access test. It does not need the analysis stack:
 
 ```bash
-bash scripts/run_lxplus.sh environment
+python3 scripts/check_cern_access.py --paths config/paths.lxplus.json \
+  --output logs/cern_access_001.json
 ```
 
-This prints the Python and required import versions, and writes the complete
-installed-distribution inventory in a new `runs/.../environment.json`.
-If the candidate interpreter has moved, supply its actual replacement:
+The supplied 20 October report confirms restricted access to the original private
+AFS areas. EOS access by another CMS account remains unverified. See
+[CERN_ACCESS.md](CERN_ACCESS.md) for the evidence, tests and shared-storage plan.
+
+Select the input profile explicitly. The following is the recorded owner
+profile; use an edited copy of `config/paths.example.json` for verified copies
+elsewhere:
 
 ```bash
-export JPSIDSTAR_PYTHON=/absolute/path/to/the/analysis/environment/bin/python
-bash scripts/run_lxplus.sh environment
+export JPSIDSTAR_PATHS="$PWD/config/paths.lxplus.json"
 ```
 
-The launcher clears `PYTHONHOME`, `PYTHONPATH`, and `LD_LIBRARY_PATH` for its child
-process and disables user site packages. It does not alter shell startup files,
-install packages, or upgrade an existing environment. Exact environment capture
-and a fresh successful lxplus run are still needed before this repository can claim
-a validated installation from a newly created environment. The supported runtime
-is the observed CERN environment, whose availability is checked on each run.
+Select a validated Python environment explicitly; there is no personal default:
+
+```bash
+export JPSIDSTAR_PYTHON=/absolute/path/to/your/validated/environment/bin/python
+bash scripts/run_lxplus.sh environment --paths "$JPSIDSTAR_PATHS"
+```
+
+For Joao's own account, the interpreter verified on 19 October 2026 was
+`/eos/user/j/jgomespi/.mamba-jpsidstar/envs/python310-jpsidstar/bin/python`.
+It was Python 3.10.20 with NumPy 1.22.4, Matplotlib 3.5.0, Coffea 0.7.7 and
+Awkward 1.7.0; the full observed list is in
+`reference/lxplus_first_attempt_20261019.json`. Availability and imports for
+another account have not been demonstrated. Reading the interpreter binary or
+Condor archive does not establish a working fit environment.
+
+The environment command prints import versions and writes the installed-package
+inventory to `runs/.../environment.json`. The launcher clears `PYTHONHOME`,
+`PYTHONPATH`, and `LD_LIBRARY_PATH` for its child and disables user site packages.
+It does not install packages or upgrade an existing environment. An installation
+from a newly created environment still needs validation on lxplus.
 
 ## Inputs that must be available
 
-`config/paths.lxplus.json` records the observed CERN paths. Change a copy of this
-file if the same frozen inputs are staged elsewhere; pass it with `--paths`.
+`config/paths.lxplus.json` records the owner's CERN paths and their access status.
+Choose a verified profile and pass it with `--paths`; no profile is selected
+automatically. `config/paths.example.json` provides the layout for relocated copies.
 The input paths are under
 `/eos/home-j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/`.
 Using another account requires access to these inputs or identical copies.
@@ -124,26 +136,28 @@ Using another account requires access to these inputs or identical copies.
 The 18 ROOT inputs are fingerprinted in `reference/input_manifest.json`. Their
 contents are not committed to Git. The complete set of mixing output names is
 derived from the active 772-job catalog. Input preflight checks the ROOT hashes
-and this exact mixing file set, rather than checking only that a directory exists.
+and this exact mixing file set. It also opens and reads every expected mixing
+file; a filename or successful stat alone is insufficient.
 
 ```bash
-bash scripts/run_lxplus.sh preflight
+bash scripts/run_lxplus.sh preflight --paths "$JPSIDSTAR_PATHS"
 ```
 
 To fingerprint the contents of the entire mixing pool as well:
 
 ```bash
-bash scripts/run_lxplus.sh preflight --hash-mixing
+bash scripts/run_lxplus.sh preflight --paths "$JPSIDSTAR_PATHS" --hash-mixing
 ```
 
 The latter reads every Coffea file and may take longer. Without this flag, the
-mixing manifest records names, sizes and modification times; it is explicitly
-labelled as a metadata manifest, not a content hash inventory.
+mixing manifest records names, sizes, modification times and individual read
+status; it is explicitly labelled as a metadata manifest, not a content hash
+inventory.
 
 ## Normal reproduction from frozen final inputs
 
 ```bash
-bash scripts/run_lxplus.sh nominal
+bash scripts/run_lxplus.sh nominal --paths "$JPSIDSTAR_PATHS"
 ```
 
 This is the shortest route to rerun the current final physics notebook. It uses
@@ -164,7 +178,7 @@ For a long unattended run, use an explicit new directory and a log:
 mkdir -p logs
 git rev-parse HEAD > logs/reproduction_001.commit.txt
 git status --short > logs/reproduction_001.source_status.txt
-nohup bash scripts/run_lxplus.sh nominal --run-dir runs/reproduction_001 \
+nohup bash scripts/run_lxplus.sh nominal --paths "$JPSIDSTAR_PATHS" --run-dir runs/reproduction_001 \
   > logs/reproduction_001.log 2>&1 &
 ```
 
@@ -178,7 +192,7 @@ was traced to the complete mixing pool versus the historical incomplete cache.
 ## Regenerate the covariance inputs as well
 
 ```bash
-bash scripts/run_lxplus.sh all --run-dir runs/full_001
+bash scripts/run_lxplus.sh all --paths "$JPSIDSTAR_PATHS" --run-dir runs/full_001
 ```
 
 The systematics notebook runs first in its own output directory. Its resulting
@@ -196,7 +210,7 @@ nominal run. For example, after the `full_001` run above:
 
 ```bash
 mkdir -p logs
-nohup bash scripts/run_lxplus.sh nominal \
+nohup bash scripts/run_lxplus.sh nominal --paths "$JPSIDSTAR_PATHS" \
   --run-dir runs/nominal_002 \
   --systematics-dir runs/full_001/efficiency_systematics \
   > logs/nominal_002.log 2>&1 &

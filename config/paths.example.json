@@ -1,0 +1,9 @@
+{
+  "profile": "replace-with-your-verified-input-location",
+  "project_root": "/absolute/path/to/JPsiDstar_inputs",
+  "data_root": "/absolute/path/to/JPsiDstar_inputs/Template_fit",
+  "efficiency_root": "/absolute/path/to/JPsiDstar_inputs/Template_fit/Data/efficiency_final_2017_2018",
+  "mixing_root": "/absolute/path/to/JPsiDstar_inputs/condor_data_preparation/output_noHLT_preassoc_v1",
+  "mixing_glob": "Run2/*/*/*/output_mixing_*.coffea",
+  "expected_mixing_files": 772
+}

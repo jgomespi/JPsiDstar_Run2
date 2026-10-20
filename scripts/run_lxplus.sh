@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 RELEASE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-# This candidate path comes from the collected startup.sh. Its existence and
-# imports are verified by the first environment command; it is not assumed valid.
-ANALYSIS_PYTHON="${JPSIDSTAR_PYTHON:-/eos/user/j/jgomespi/.mamba-jpsidstar/envs/python310-jpsidstar/bin/python}"
+# Each caller selects an environment. A personal CERN environment is not a
+# shared installation, even when its interpreter happens to be readable.
+ANALYSIS_PYTHON="${JPSIDSTAR_PYTHON:-}"
+if [[ -z "$ANALYSIS_PYTHON" ]]; then
+  echo "Set JPSIDSTAR_PYTHON to the absolute path of your validated analysis Python." >&2
+  echo "See docs/CERN_ACCESS.md. No personal interpreter is selected automatically." >&2
+  exit 2
+fi
 if [[ ! -x "$ANALYSIS_PYTHON" ]]; then
   echo "Analysis Python is not executable: $ANALYSIS_PYTHON" >&2
   echo "Set JPSIDSTAR_PYTHON to the actual analysis interpreter and rerun." >&2

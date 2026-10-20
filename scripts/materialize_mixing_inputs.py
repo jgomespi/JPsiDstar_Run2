@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import json
+import posixpath
 import re
 import shutil
 from pathlib import Path
@@ -15,18 +16,26 @@ def main():
     parser.add_argument('directory', type=Path, help='A new local job directory')
     parser.add_argument('--eos-output-root', required=True, help='A new EOS output base; the frozen source pool is forbidden')
     parser.add_argument('--proxy', type=Path, required=True, help='Existing valid X.509 proxy path; its contents are never copied')
+    parser.add_argument('--runtime-xrd', required=True,
+                        help='Explicit readable root:// URI of the validated packed mixing runtime')
     args = parser.parse_args()
-    output = args.eos_output_root.rstrip('/')
+    output = posixpath.normpath(args.eos_output_root)
     frozen = json.loads((ROOT / 'config/paths.lxplus.json').read_text())['mixing_root']
     if not re.fullmatch(r'/eos/[A-Za-z0-9_./-]+', output):
         raise ValueError('Expected a plain absolute /eos/ path')
     # Both spellings address the same EOS home. Reject either frozen spelling.
-    normalized = output.replace('/eos/home-j/jgomespi/', '/eos/user/j/jgomespi/')
+    normalized = re.sub(r'^/eos/home-([a-z])/', r'/eos/user/\1/', output)
     original = frozen.replace('/eos/home-j/jgomespi/', '/eos/user/j/jgomespi/')
-    if normalized == original or normalized.startswith(original + '/'):
+    if (normalized == original or normalized.startswith(original + '/') or
+            original.startswith(normalized + '/')):
         raise ValueError('Use a new output root outside the frozen mixing pool')
-    if not args.proxy.is_file():
+    if not re.fullmatch(r'root://[A-Za-z0-9.-]+(?::[0-9]+)?//[A-Za-z0-9_./-]+', args.runtime_xrd):
+        raise ValueError('Expected a plain root://host//path runtime URI without shell syntax')
+    if not args.proxy.expanduser().is_file():
         raise FileNotFoundError('The supplied proxy path is not an existing file')
+    proxy = str(args.proxy.expanduser().resolve())
+    if not re.fullmatch(r'/[A-Za-z0-9_./-]+', proxy):
+        raise ValueError('Proxy path must not contain whitespace or submit-file syntax')
     target = args.directory.expanduser().resolve()
     target.mkdir(parents=True)
     (target / 'filelists').mkdir()
@@ -48,17 +57,24 @@ def main():
     old = 'EOS_OUTPATH="/eos/user/j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/condor_data_preparation/output_noHLT_preassoc_v1/${OUTSUBDIR}"'
     if wrapper.count(old) != 1:
         raise RuntimeError('Unexpected original wrapper output anchor')
+    runtime_pattern = r'^RUNTIME_XRD="[^"]+"$'
+    if len(re.findall(runtime_pattern, wrapper, flags=re.M)) != 1:
+        raise RuntimeError('Unexpected original wrapper runtime anchor')
+    wrapper = re.sub(runtime_pattern, 'RUNTIME_XRD="' + args.runtime_xrd + '"', wrapper, flags=re.M)
     (target / 'run_prepare_mixing.sh').write_text(wrapper.replace(old, 'EOS_OUTPATH="' + output + '/${OUTSUBDIR}"'))
     (target / 'run_prepare_mixing.sh').chmod(0o700)
     submit = (ROOT / 'preparation/submit_noHLT_preassoc_Run2.sub').read_text()
-    proxy = str(args.proxy.resolve())
-    if not re.fullmatch(r'/[A-Za-z0-9_./-]+', proxy):
-        raise ValueError('Proxy path must not contain whitespace or submit-file syntax')
     submit = re.sub(r'^x509userproxy\s*=.*$', 'x509userproxy = ' + proxy, submit, flags=re.M)
     (target / 'submit_noHLT_preassoc_Run2.sub').write_text(submit)
+    (target / 'production_paths.json').write_text(json.dumps({
+        'eos_output_root': output, 'runtime_xrd': args.runtime_xrd,
+        'proxy_path': proxy, 'jobs_submitted': False,
+        'runtime_access_and_imports_verified': False,
+    }, indent=2) + '\n')
     print('Prepared', len(queue), 'jobs in', target)
     print('Known bad input URLs excluded:', len(payload['known_bad_input_urls']))
-    print('No jobs were submitted. The packed runtime remains an external CERN input.')
+    print('Runtime URI:', args.runtime_xrd)
+    print('No jobs were submitted. Check runtime access from a worker before production.')
 
 
 if __name__ == '__main__':

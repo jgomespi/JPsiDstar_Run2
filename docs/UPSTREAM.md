@@ -58,18 +58,30 @@ The compact `reference/mixing_inputs.json.gz` contains 772 active jobs and their
 input URLs. It removes the two bad raw files documented in the successful retry
 manifests. Pilot queues and retry-only job submissions are excluded.
 
-Prepare an isolated job directory and a distinct EOS destination:
+The original wrapper and submit file in `preparation/` preserve the collected
+production settings, including owner-specific runtime, proxy and output paths.
+Use the materializer below to create runnable copies; do not submit the original
+template directly. The original AFS source area need not be accessible.
+
+Prepare an isolated job directory, a distinct writable EOS-user destination,
+and an explicitly selected runtime URI:
 
 ```bash
 python scripts/materialize_mixing_inputs.py runs/mixing_jobs_001 \
-  --eos-output-root /eos/user/j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/condor_data_preparation/output_reproduction_001 \
+  --eos-output-root /eos/user/YOUR_INITIAL/YOUR_ACCOUNT/JPsiDstar/output_reproduction_001 \
+  --runtime-xrd root://eosuser.cern.ch//eos/user/OWNER/ACCOUNT/runtime/python310-jpsidstar-conda-pack.tar.gz \
   --proxy /absolute/path/to/an/existing/valid/x509_proxy
 ```
 
-The command restores the filelists, queue, producer and worker wrapper; it
-submits no jobs. The existing runtime pack remains an external input at the
-recorded EOS URI inside the wrapper. Verify that runtime and proxy before an
-explicit `condor_submit submit_noHLT_preassoc_Run2.sub` from the new job directory.
+Replace the example paths with verified locations. The command restores the
+filelists, queue, producer and worker wrapper; it submits no jobs. It rewrites
+the output, runtime URI and proxy path and records them in `production_paths.json`.
+It does not copy proxy contents. The recorded original runtime URI is retained
+in `config/paths.lxplus.json`; its access from another account or Condor worker
+has not been established. Verify runtime reads and imports in one worker before
+an explicit production submission. This materializer's output endpoint remains
+`eosuser.cern.ch`; use an EOS-user output path, or adapt and validate that endpoint
+before using a different EOS instance.
 The materializer rejects the frozen mixing output area as a destination.
 
 ## Selected data, sWeights and selected MC
@@ -81,3 +93,14 @@ repository. An old repository filename is not sufficient evidence that it made
 the frozen inputs. For the autonomous final-fit rerun, retain access to the
 fingerprinted staged ROOT files. A complete raw-data-to-result release needs
 that additional upstream provenance closed explicitly.
+
+## Original MC storage and access
+
+The 2017 sources are the private EOS areas made publicly readable by Prof. Mapse
+Barroso (UERJ-Brazil), under `/eos/user/m/mabarros/Monte_Carlo/dps_official/`,
+and Sandro Fonseca (UERJ-Brazil), under `/eos/user/s/sfonseca/LHE_SPS/`. The 2018
+CALTECH T2 inputs are identified by the exact frozen XRootD URLs in
+`efficiency/inputs/caltech/`. The analysis owner confirms those original sources
+are public for this work; they are not relocated or audited in the private-area
+correction. See [CERN_ACCESS.md](CERN_ACCESS.md) for the separate status of Joao's
+selected inputs and runtimes.

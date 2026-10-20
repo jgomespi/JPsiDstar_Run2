@@ -243,5 +243,22 @@
     "mixing_catalog_materialization_and_bad_file_exclusion": "PASS",
     "frozen_mixing_destination_rejection": "PASS",
     "python_and_shell_syntax": "PASS"
+  },
+  "access_portability_update": {
+    "date_utc": "2026-10-20",
+    "previous_published_commit": "953721db3c855c856b2a532cdc138df22d739117",
+    "evidence_record": "reference/cern_access_owner_20261020.json",
+    "changes": [
+      "Explicit input profile and interpreter required",
+      "Removed private AFS/EOS fallback searches from notebook path assignments",
+      "Read and inventory every expected mixing file before physics",
+      "Explicit runtime URI, output root and caller proxy in materialized Condor jobs"
+    ],
+    "notebook_physics_ast_unchanged": true,
+    "original_producer_config_list_bytes_unchanged": true,
+    "numerical_references_and_tolerances_unchanged": true,
+    "cern_run_of_this_update": "NOT_EXECUTED; independent CMS access report pending",
+    "shared_input_copy_created": false,
+    "local_validation": "Storage/configuration fixtures, explicit launcher refusal, all-772 read check, frozen destination and URI rejection, Python/shell syntax"
   }
 }

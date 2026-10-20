@@ -1,0 +1,41 @@
+{
+  "report_received_date_utc": "2026-10-20",
+  "evidence": "Owner-supplied terminal report; summarized without authentication or login data",
+  "host": "lxplus9103.cern.ch",
+  "user": "jgomespi",
+  "other_cms_account_test_received": false,
+  "afs": {
+    "lexical_prefix": "/afs/cern.ch/user/j/jgomespi/private/workspace",
+    "resolved_prefix": "/afs/cern.ch/work/j/jgomespi/private/workspace",
+    "source_directories": [
+      "JPsiDstar/Efficiency_Quarkonia_OpenCharm",
+      "Associated_Production_JPsi_Dstar/condor/JPsiDstar_data_preparation"
+    ],
+    "tested_private_directory_acl": {
+      "system:administrators": "rlidwka",
+      "jgomespi": "rlidwka"
+    },
+    "ordinary_cms_access": "NO_READ_OR_LOOKUP_GRANT_IN_TESTED_PRIVATE_ACLS",
+    "release_dependency": "Selected source/config/filelist copies are in GitHub; original AFS trees are not runtime paths"
+  },
+  "eos": {
+    "home_mode": "700",
+    "tested_analysis_and_runtime_directory_mode": "755",
+    "tested_sys_acl": "u:jgomespi:rwx,u:cbackeosro:rx",
+    "user_acl": "NOT_PRESENT",
+    "sys_eval_useracl": "NOT_PRESENT",
+    "ordinary_cms_access": "UNVERIFIED; EOS direct-parent/file permissions and UNIX fallback require an independent read test",
+    "owner_reads": {
+      "root_inputs_opened": 18,
+      "mixing_files_opened": 1,
+      "analysis_python_opened": true,
+      "condor_runtime_archive_opened": true,
+      "condor_runtime_archive_size_bytes": 597358751
+    },
+    "scope": "First 32 bytes read; no full hashes, complete pool inventory or runtime imports in this report"
+  },
+  "next_test": "Run scripts/check_cern_access.py with owner and independent CMS identities; check all 18 ROOT hashes and 772 mixing reads",
+  "shared_release_destination": "NOT_CONFIRMED",
+  "permissions_changed": false,
+  "source_files_changed": false
+}

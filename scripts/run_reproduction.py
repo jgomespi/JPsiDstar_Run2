@@ -2,8 +2,6 @@
 """Run the selected J/psi+D* notebooks in a new output directory."""
 import argparse
 import datetime
-import gzip
-import hashlib
 import json
 import os
 import subprocess
@@ -11,46 +9,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from check_cern_access import check_inputs, load_paths
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def digest(path):
-    value = hashlib.sha256()
-    with path.open('rb') as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b''):
-            value.update(block)
-    return value.hexdigest()
-
-
 def preflight(paths, hash_mixing=False):
-    manifest = json.loads((ROOT / 'reference/input_manifest.json').read_text())
-    checks = []
-    for item in manifest['files']:
-        root = Path(paths['efficiency_root' if item['kind'] == 'efficiency' else 'data_root'])
-        path = root / item['relative_path']
-        current = digest(path) if path.is_file() else None
-        checks.append(dict(item, path=str(path), observed_sha256=current,
-                           passed=current == item['sha256']))
-    mixing = Path(paths['mixing_root'])
-    files = sorted(mixing.glob(paths['mixing_glob']))
-    with gzip.open(ROOT / 'reference/mixing_inputs.json.gz', 'rt') as handle:
-        catalog = json.load(handle)
-    expected = {job['output_subdir'] + '/output_mixing_' + job['tag'] + '.coffea' for job in catalog['jobs']}
-    actual = {p.relative_to(mixing).as_posix() for p in files}
-    rows = []
-    for path in files:
-        st = path.stat()
-        row = {'path': path.relative_to(mixing).as_posix(), 'size_bytes': st.st_size,
-               'modified_ns': st.st_mtime_ns}
-        if hash_mixing:
-            row['sha256'] = digest(path)
-        rows.append(row)
-    return {'root_inputs_passed': all(c['passed'] for c in checks), 'root_inputs': checks,
-            'mixing_file_set_passed': actual == expected,
-            'mixing_count': len(files), 'expected_mixing_count': len(expected),
-            'missing_mixing_files': sorted(expected - actual), 'unexpected_mixing_files': sorted(actual - expected),
-            'mixing_files': rows, 'mixing_contents_hashed': hash_mixing,
-            'mixing_manifest_sha256': hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()}
+    return check_inputs(paths, hash_mixing=hash_mixing)
 
 
 def run_notebook(name, output, env):
@@ -67,14 +32,15 @@ def run_notebook(name, output, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['environment', 'preflight', 'nominal', 'systematics', 'all'])
-    parser.add_argument('--paths', type=Path, default=ROOT / 'config/paths.lxplus.json')
+    parser.add_argument('--paths', type=Path, required=True,
+                        help='Explicit input profile; the recorded owner profile does not establish shared access')
     parser.add_argument('--run-dir', type=Path)
     parser.add_argument('--systematics-dir', type=Path)
     parser.add_argument('--mixing-reference', choices=['historical', 'rebuilt-772'], default='rebuilt-772',
                         help='Validation reference. This launcher rebuilds all 772 files; historical uses the older 771-file cache result.')
     parser.add_argument('--hash-mixing', action='store_true', help='Also SHA256 every mixing Coffea input; this reads the complete pool.')
     args = parser.parse_args()
-    paths = json.loads(args.paths.read_text())
+    paths = load_paths(args.paths)
     parent = ROOT / 'runs'
     parent.mkdir(exist_ok=True)
     if args.run_dir:
@@ -101,9 +67,9 @@ def main():
             return 0
         report = preflight(paths, args.hash_mixing)
         (run / 'input_preflight.json').write_text(json.dumps(report, indent=2) + '\n')
-        if not report['root_inputs_passed'] or not report['mixing_file_set_passed']:
+        if not report['analysis_inputs_passed']:
             raise RuntimeError('Frozen-input preflight failed; inspect input_preflight.json. No notebook was executed.')
-        print('Input preflight: PASS (18 ROOT inputs; exact 772-file mixing set)', flush=True)
+        print('Input preflight: PASS (18 ROOT hashes; exact 772-file mixing set; every file opened and read)', flush=True)
         if args.stage == 'preflight':
             state['completed'] = True
             return 0

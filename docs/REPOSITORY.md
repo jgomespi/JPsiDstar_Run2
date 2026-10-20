@@ -27,9 +27,10 @@ The prepared analysis snapshot is commit
 `45b78446365e2c10234dc9d7024d4bdc644c6377` in that same repository.
 `JPsiDstar_Run2` starts a separate Git history from the snapshot; those source
 commits are provenance references, rather than parents of the new `main`.
-Documentation reflects the new repository and its private access. Analysis
-code, producer code, input fingerprints, covariance matrices and numerical
-references retain their source bytes. One checkout contains all code required
+The initial import retained the curated snapshot bytes. Subsequent path and
+access changes are recorded in Git and `reference/source_provenance.json`.
+Producer code, input fingerprints, covariance matrices and numerical references
+remain unchanged by the access correction. One checkout contains all code required
 by the documented analysis run.
 
 The efficiency implementation derives from
