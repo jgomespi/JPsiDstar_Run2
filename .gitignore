@@ -1,0 +1,8 @@
+runs/
+logs/
+efficiency/output/
+efficiency/plots/
+efficiency/logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
