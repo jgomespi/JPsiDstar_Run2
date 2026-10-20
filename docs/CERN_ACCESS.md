@@ -2,7 +2,8 @@
 
 A GitHub checkout gives access to the selected code. It does not grant CERN
 storage access or install the analysis environment. This repository is private,
-so collaborators also need GitHub access before cloning it.
+so collaborators also need GitHub access before cloning it. Complete
+[terminal authentication](GITHUB_ACCESS.md) before running the checks below.
 
 ## Evidence received on 20 October 2026
 
@@ -36,9 +37,13 @@ actually used. See the [EOS permission rules](https://eos-docs.web.cern.ch/confi
 From an updated checkout in that account's own workspace:
 
 ```bash
-git pull --ff-only origin main
-python3 scripts/check_cern_access.py --paths config/paths.lxplus.json \
-  --output logs/access_$(id -un)_001.json
+(
+  set -e
+  env -u GIT_ASKPASS -u SSH_ASKPASS GIT_TERMINAL_PROMPT=1 \
+    git -c core.askPass= -c credential.helper= pull --ff-only origin main
+  PYTHONNOUSERSITE=1 /usr/bin/python3 scripts/check_cern_access.py \
+    --paths config/paths.lxplus.json --output logs/access_$(id -un)_001.json
+)
 ```
 
 Run this once as the owner and once from a different CMS account on lxplus,

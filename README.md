@@ -10,16 +10,27 @@ physics goal, each program, the input contracts, and the exact execution order.
 
 ## Run on lxplus
 
+First complete [GitHub authentication on lxplus](docs/GITHUB_ACCESS.md).
+For HTTPS, the `Password` prompt needs a personal access token. The GitHub
+account password and the ChatGPT connector authorization do not authenticate
+this terminal session.
+
 ```bash
-mkdir -p "$HOME/workspace"
-cd "$HOME/workspace"
-git clone https://github.com/jgomespi/JPsiDstar_Run2.git
-cd JPsiDstar_Run2
-python3 scripts/check_cern_access.py --paths config/paths.lxplus.json \
-  --output logs/cern_access.json
+(
+  set -e
+  mkdir -p "$HOME/workspace"
+  cd "$HOME/workspace"
+  env -u GIT_ASKPASS -u SSH_ASKPASS GIT_TERMINAL_PROMPT=1 \
+    git -c core.askPass= -c credential.helper= clone \
+    https://github.com/jgomespi/JPsiDstar_Run2.git
+  cd JPsiDstar_Run2
+  PYTHONNOUSERSITE=1 /usr/bin/python3 scripts/check_cern_access.py \
+    --paths config/paths.lxplus.json --output logs/cern_access.json
+)
 ```
 
-This first command tests the caller's access without the analysis Python stack.
+The block stops if cloning fails. After a successful clone, it tests CERN
+reads without the analysis Python stack.
 The recorded profile points to Joao's inputs; access by other CMS accounts is
 still unverified. The original private AFS code directories are closed to other
 ordinary accounts, and are not required by the checkout. Follow

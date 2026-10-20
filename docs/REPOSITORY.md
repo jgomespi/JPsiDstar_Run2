@@ -69,10 +69,18 @@ upstream branch must not silently change the analysis.
 Before starting new work on an existing clean checkout:
 
 ```bash
-git status --short
-git pull --ff-only origin main
-git rev-parse HEAD
+(
+  set -e
+  git status --short
+  env -u GIT_ASKPASS -u SSH_ASKPASS GIT_TERMINAL_PROMPT=1 \
+    git -c core.askPass= -c credential.helper= pull --ff-only origin main
+  git rev-parse HEAD
+)
 ```
+
+For HTTPS, use your token at the password prompt as described in
+[GITHUB_ACCESS.md](GITHUB_ACCESS.md). An already authenticated SSH checkout
+can use a plain `git pull --ff-only origin main`.
 
 Keep existing run directories as records of the commit that produced them.
 Use a new directory for each execution after an update. Tags used for a result

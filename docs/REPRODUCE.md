@@ -26,26 +26,32 @@ producers are retained and documented in [UPSTREAM.md](UPSTREAM.md).
 
 ## Checkout on lxplus
 
-This repository is private. The GitHub account used for cloning needs access
-to it, and Git on lxplus must have an authenticated HTTPS or SSH connection.
-CERN storage access is a separate requirement. No GitHub credential is
-included in this repository.
+This repository is private. First follow [GitHub access from lxplus](GITHUB_ACCESS.md)
+to authenticate the GitHub account doing the clone. The guide includes a
+read-only token route for the owner and SSH guidance for collaborators.
+For HTTPS, enter a personal access token at `Password`, not the GitHub account
+password. A connected ChatGPT GitHub app does not authenticate Git on lxplus.
+CERN storage access is a separate requirement.
 
-Create a separate checkout in your own workspace:
+Create a separate checkout in your own workspace after preparing authentication:
 
 ```bash
-mkdir -p "$HOME/workspace"
-cd "$HOME/workspace"
-git clone https://github.com/jgomespi/JPsiDstar_Run2.git
-cd JPsiDstar_Run2
-git rev-parse HEAD
-git status --short
+(
+  set -e
+  mkdir -p "$HOME/workspace"
+  cd "$HOME/workspace"
+  env -u GIT_ASKPASS -u SSH_ASKPASS GIT_TERMINAL_PROMPT=1 \
+    git -c core.askPass= -c credential.helper= clone \
+    https://github.com/jgomespi/JPsiDstar_Run2.git
+  cd JPsiDstar_Run2
+  git rev-parse HEAD
+  git status --short
+)
 ```
 
-If GitHub SSH authentication is already configured on that host, the equivalent
-clone command is
-`git clone git@github.com:jgomespi/JPsiDstar_Run2.git`.
-Use the connection configured for the account running the analysis.
+The block stops on a failed clone. Do not continue to the analysis commands
+until `cd JPsiDstar_Run2` and the Git checks succeed. For an SSH connection
+already configured on that host, use the SSH clone route in the access guide.
 
 Record the commit used for each run. A clean checkout identifies the source
 version without local changes. This repository includes the selected efficiency
