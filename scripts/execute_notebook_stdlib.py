@@ -19,6 +19,22 @@ import traceback
 from pathlib import Path
 
 
+class CapturedLogStream(io.StringIO):
+    """Keep original notebook text and mirror each write to the live log."""
+
+    def __init__(self, log):
+        super().__init__()
+        self._log = log
+
+    def write(self, text: str) -> int:
+        count = super().write(text)
+        # Progress bars use carriage returns. Separate updates in the log so
+        # tail does not return one enormous line; keep notebook text unchanged.
+        self._log.write(text.replace("\r", "\n"))
+        self._log.flush()
+        return count
+
+
 def compact_display(value=None, **_: object) -> None:
     if value is None:
         return
@@ -72,8 +88,8 @@ def main() -> int:
         cell["execution_count"] = execution_count
         cell["outputs"] = []
         print(f"[runner] cell {index} start", flush=True)
-        stdout = io.StringIO()
-        stderr = io.StringIO()
+        stdout = CapturedLogStream(sys.stdout)
+        stderr = CapturedLogStream(sys.stderr)
         try:
             with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
                 exec(compile(code, f"{args.input.name}:cell-{index}", "exec"), namespace)
@@ -121,3 +137,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

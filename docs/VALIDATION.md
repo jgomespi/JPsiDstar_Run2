@@ -70,6 +70,28 @@ mixing cache, then validates its saved results. It does not regenerate the
 upstream efficiency maps, raw candidate reservoirs, selected ROOTs or sWeights.
 Those are frozen inputs to this route.
 
+## Progress within a long cell
+
+The production configuration in cell 17 builds 5,000 joint replicas and three
+source-isolation ensembles of 12,000 replicas each: 41,000 replica iterations
+for the nominal grid. The source ensembles support uncertainty diagnostics.
+A high CPU load shows computation, but does not establish which replica has
+been reached or that a numerical result is valid.
+
+The original standard-library executor captured cell stdout/stderr in memory
+and only reported cell boundaries. Thus a progress bar could remain hidden
+throughout this long cell. The updated executor mirrors cell output to
+`execution.log` immediately while retaining the original text in the executed
+notebook. Carriage-return progress updates are separated into log lines for
+readable `tail` output. Per-replica bars require the notebook's optional
+`tqdm` import to be available.
+
+This logging change does not modify the notebook, replica counts, random seeds,
+fit settings or references. It is covered by tests for live output, shared-cell
+state and partial-notebook capture on failure. A process already executing the
+previous runner keeps its loaded code. Finish that run before pulling this
+update; the existing run's recorded commit remains its source version.
+
 ## Owner: inspect the last launched run
 
 This block can be repeated while the job runs. It does not rerun the notebooks
@@ -189,3 +211,4 @@ Recover or define the combined-result calculation and its shared covariance
 before claiming the final slide is reproduced. Reproduction from raw data also
 needs the exact selected-event and sWeight production provenance resolved.
 The earlier historical-cache mismatch must remain visible in result reports.
+
