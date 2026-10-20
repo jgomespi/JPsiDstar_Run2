@@ -26,8 +26,10 @@ producers are retained and documented in [UPSTREAM.md](UPSTREAM.md).
 
 ## Checkout on lxplus
 
-This repository is private. First follow [GitHub access from lxplus](GITHUB_ACCESS.md)
-to authenticate the GitHub account doing the clone. The guide includes a
+This repository is private. Request access from [joaopedro.fisicauerj@gmail.com](mailto:joaopedro.fisicauerj@gmail.com),
+including your GitHub username, and accept the collaborator invitation.
+Then follow [GitHub access from lxplus](GITHUB_ACCESS.md) to authenticate
+your own GitHub account. The guide includes a
 read-only token route for the owner and SSH guidance for collaborators.
 For HTTPS, enter a personal access token at `Password`, not the GitHub account
 password. A connected ChatGPT GitHub app does not authenticate Git on lxplus.
@@ -90,7 +92,9 @@ python3 scripts/check_cern_access.py --paths config/paths.lxplus.json \
 ```
 
 The supplied 20 October report confirms restricted access to the original private
-AFS areas. EOS access by another CMS account remains unverified. See
+AFS areas. The later owner test passed all 18 ROOT hashes and 772 mixing reads,
+with an exact mixing-set match and 2,679,884,197 bytes of mixing inputs.
+EOS access by another CMS account remains unverified. See
 [CERN_ACCESS.md](CERN_ACCESS.md) for the evidence, tests and shared-storage plan.
 
 Select the input profile explicitly. The following is the recorded owner

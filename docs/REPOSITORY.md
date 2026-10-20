@@ -85,3 +85,42 @@ can use a plain `git pull --ff-only origin main`.
 Keep existing run directories as records of the commit that produced them.
 Use a new directory for each execution after an update. Tags used for a result
 should identify a fixed commit and describe the supported reproduction scope.
+
+## Contributing changes
+
+To request access or discuss a contribution, email Joao at
+[joaopedro.fisicauerj@gmail.com](mailto:joaopedro.fisicauerj@gmail.com) with your GitHub username and a short description of the planned
+change. Accept the repository invitation and use your own authentication as
+explained in [GITHUB_ACCESS.md](GITHUB_ACCESS.md).
+
+A normal reproduction needs a clone and read access; it does not need a commit.
+A commit records source changes locally. Pushing changes to this repository
+requires write permission and authentication that permits writes. The
+read-only token used for the owner's clone example cannot push changes.
+
+For a contribution, use a separate branch and select the files deliberately:
+
+```bash
+git switch -c work/my-change
+# Edit the relevant source or documentation and perform the applicable checks.
+git diff
+git add path/to/changed_file
+git diff --cached
+git commit -m "Describe the change"
+```
+
+Replace the example branch, path and message with the actual contribution.
+Git may first ask for your own author name and email; that identity is separate
+from GitHub authentication. Inspect `git diff --cached` before the commit step.
+
+Once repository write access and authentication are configured, push the branch
+and open a pull request for review:
+
+```bash
+git push -u origin work/my-change
+```
+
+For HTTPS on lxplus, use the terminal authentication options in
+[GITHUB_ACCESS.md](GITHUB_ACCESS.md), replacing its `pull` operation with this
+`push` command. For SSH, use the configured account key. Keep event inputs,
+runtime archives, credentials and generated run directories outside commits.

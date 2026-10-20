@@ -7,16 +7,20 @@ so collaborators also need GitHub access before cloning it. Complete
 
 ## Evidence received on 20 October 2026
 
-The supplied access report was run as `jgomespi` on `lxplus9103.cern.ch`.
-The summary is in `reference/cern_access_owner_20261020.json`.
+Two owner reports were supplied from `jgomespi` on `lxplus9103.cern.ch`.
+The initial ACL/read report is summarized in
+`reference/cern_access_owner_20261020.json`. The later complete input-access
+check is summarized in `reference/cern_access_owner_complete_20261020.json`.
+For the latter, the console summary was received; its full local JSON report
+has not yet been collected. Neither report was run under another CMS identity.
 
 | Dependency | What the report establishes | How the release uses it |
 |---|---|---|
 | Private AFS efficiency production area | Tested private directories grant rights only to the owner and administrators | Selected code, configs and CALTECH lists are already in `efficiency/`; use this checkout |
 | Private AFS `JPsiDstar_data_preparation` area | Same restricted ACLs | Producer, worker template and frozen 772-job catalog are already included; materialize a new job area |
-| EOS selected ROOT files and efficiency maps | All 18 were opened by the owner | Still external; another account must test access or use verified identical copies |
-| EOS mixing pool | The owner opened one mixing file in this report | All 772 must be checked by the account running the fit |
-| Personal EOS Python and Condor archive | The owner opened both files | Availability to others and complete environment operation remain separate tests |
+| EOS selected ROOT files and efficiency maps | All 18 passed their frozen SHA256 checks as the owner | Still external; another account must test access or use verified identical copies |
+| EOS mixing pool | The later owner check opened all 772 expected files, read their first 32 bytes, and confirmed the exact file set | 2,679,884,197 bytes; complete content hashes and another-account test remain pending |
+| Personal EOS Python and Condor archive | Both owner read checks passed | Availability to others and complete environment operation remain separate tests |
 
 The AFS paths under `/afs/cern.ch/user/j/jgomespi/private/workspace/` resolve
 to `/afs/cern.ch/work/j/jgomespi/private/workspace/`. The tested private
@@ -46,8 +50,8 @@ From an updated checkout in that account's own workspace:
 )
 ```
 
-Run this once as the owner and once from a different CMS account on lxplus,
-using that account's own normal CERN authentication. Do not copy credentials
+The owner has completed this check successfully. It still needs to run from a
+different CMS account on lxplus using that account's own normal CERN authentication. Do not copy credentials
 or proxies between accounts. A successful test is evidence for the tested
 account, not proof that every CMS account has permission. A claim of CMS-wide
 access also needs an appropriate group/storage policy.
@@ -62,8 +66,17 @@ XRootD authorization. A failed runtime-archive read does not by itself mean
 that the final-fit event files are inaccessible; inspect `inputs` and
 `runtime_files` separately.
 
-For complete content fingerprints, add `--hash-mixing --hash-runtime`. This
-reads the entire pool and runtime archive and can take longer. These new mixing
+For preservation, the next owner step is to collect complete content fingerprints:
+
+```bash
+PYTHONNOUSERSITE=1 /usr/bin/python3 scripts/check_cern_access.py \
+  --paths config/paths.lxplus.json --hash-mixing --hash-runtime \
+  --output logs/cern_access_fullhash_001.json
+```
+
+This reads the entire pool and runtime files and can take longer than the
+32-byte access check. The command is already available in the successfully
+cloned version; no Git update is needed to run it. These new mixing
 hashes record the current files; there is no frozen historical mixing-content
 hash reference to compare against. A new report path is required for each test.
 
@@ -118,9 +131,15 @@ Preserve only the inputs consumed by this release:
 | Item | Scope |
 |---|---|
 | Frozen final ROOTs | Exactly the 18 files in `input_manifest.json`: 17,268,151 bytes in total |
-| Mixing reservoirs | Exactly the 772 catalogued outputs, keeping their relative paths; the new access report measures their total size |
+| Mixing reservoirs | Exactly the 772 catalogued outputs, keeping their relative paths: 2,679,884,197 bytes in the complete owner inventory |
 | Validated runtime archive(s) | Existing Condor archive for mixing; a separately verified fit environment if one is distributed |
 | Identity records | ROOT hashes, complete mixing/runtime hashes, environment records, source commit and destination profile |
+
+The known 18 ROOTs, mixing pool and existing Condor archive together occupy
+3,294,511,099 bytes (about 3.29 GB). This uses the earlier measured 597,358,751-byte
+Condor archive size; it is a capacity estimate, not a content fingerprint.
+A separately packaged nominal-fit environment, new outputs and storage overhead
+need additional space. The complete fit environment size has not been measured.
 
 The code, configs, filelists and covariance checkpoint are already in GitHub.
 Copying entire AFS workspaces, old scans, logs or caches is unnecessary.

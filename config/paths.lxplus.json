@@ -1,6 +1,6 @@
 {
   "profile": "jgomespi-recorded-inputs",
-  "access_status": "Owner reads observed on 2026-10-20; access by other CMS accounts is unverified",
+  "access_status": "Owner check passed on 2026-10-20: 18 ROOT hashes, exact 772-file mixing set and individual reads; other CMS accounts unverified",
   "project_root": "/eos/home-j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar",
   "data_root": "/eos/home-j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/Template_fit",
   "efficiency_root": "/eos/home-j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/Template_fit/Data/efficiency_final_2017_2018",
@@ -10,5 +10,6 @@
   "analysis_python_candidate_from_startup": "/eos/user/j/jgomespi/.mamba-jpsidstar/envs/python310-jpsidstar/bin/python",
   "analysis_python_import_probe_record": "reference/lxplus_first_attempt_20261019.json",
   "mixing_runtime_archive": "/eos/user/j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/condor_data_preparation/runtime/python310-jpsidstar-conda-pack.tar.gz",
-  "mixing_runtime_xrd": "root://eosuser.cern.ch//eos/user/j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/condor_data_preparation/runtime/python310-jpsidstar-conda-pack.tar.gz"
+  "mixing_runtime_xrd": "root://eosuser.cern.ch//eos/user/j/jgomespi/SWAN_projects/Associated_Production_JPsi_Dstar/condor_data_preparation/runtime/python310-jpsidstar-conda-pack.tar.gz",
+  "owner_access_check_record": "reference/cern_access_owner_complete_20261020.json"
 }

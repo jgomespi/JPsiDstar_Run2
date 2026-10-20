@@ -257,8 +257,9 @@
     "notebook_physics_ast_unchanged": true,
     "original_producer_config_list_bytes_unchanged": true,
     "numerical_references_and_tolerances_unchanged": true,
-    "cern_run_of_this_update": "NOT_EXECUTED; independent CMS access report pending",
+    "cern_run_of_this_update": "OWNER_ACCESS_CHECK_PASS; PHYSICS_NOT_RERUN; INDEPENDENT_CMS_ACCESS_PENDING",
     "shared_input_copy_created": false,
-    "local_validation": "Storage/configuration fixtures, explicit launcher refusal, all-772 read check, frozen destination and URI rejection, Python/shell syntax"
+    "local_validation": "Storage/configuration fixtures, explicit launcher refusal, all-772 read check, frozen destination and URI rejection, Python/shell syntax",
+    "owner_access_check_record": "reference/cern_access_owner_complete_20261020.json"
   }
 }

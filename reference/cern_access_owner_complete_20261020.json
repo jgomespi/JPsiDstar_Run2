@@ -1,0 +1,49 @@
+{
+  "report_received_date_utc": "2026-10-20",
+  "evidence_type": "User-supplied console summary from scripts/check_cern_access.py",
+  "full_json_report_received": false,
+  "source_report_path": "/afs/cern.ch/work/j/jgomespi/private/workspace/JPsiDstar_Run2/logs/cern_access.json",
+  "caller": {
+    "user": "jgomespi",
+    "uid": 107037,
+    "host": "lxplus9103.cern.ch"
+  },
+  "github_clone_succeeded": true,
+  "root_inputs": {
+    "sha256_validation": "PASS",
+    "count": 18,
+    "count_source": "Frozen input manifest consumed by the script",
+    "expected_total_bytes": 17268151
+  },
+  "mixing_inputs": {
+    "readable_files": 772,
+    "expected_files": 772,
+    "exact_file_set": "PASS",
+    "read_mode": "First 32 bytes of each expected file; no Coffea deserialization",
+    "known_size_bytes": 2679884197,
+    "size_inventory_complete": true,
+    "complete_content_hashes_collected": false
+  },
+  "runtime_files": {
+    "analysis_python": "read_ok",
+    "condor_runtime_archive": "read_ok",
+    "scope": "First 32 bytes; imports and worker access were not tested"
+  },
+  "known_preservation_size": {
+    "final_roots_bytes": 17268151,
+    "mixing_bytes": 2679884197,
+    "condor_runtime_archive_bytes": 597358751,
+    "archive_size_source": "Earlier owner ACL/read report",
+    "sum_bytes": 3294511099,
+    "excludes": "A separately packaged and validated nominal-fit environment, new outputs and storage overhead"
+  },
+  "other_cms_account_test_received": false,
+  "physics_executed_in_this_test": false,
+  "permissions_changed": false,
+  "shared_copy_created": false,
+  "next_steps": [
+    "Collect full mixing/runtime content hashes before preservation",
+    "Test mounted input reads with an independent CMS identity",
+    "Confirm a shared release path, storage instance, quota and CMS read policy"
+  ]
+}

@@ -5,6 +5,29 @@ have access to it and the terminal must be able to authenticate that account.
 CMS membership and access to CERN storage do not grant GitHub access.
 Authorizing a GitHub connector in ChatGPT does not log Git on lxplus into GitHub.
 
+## Request access
+
+To request access, email Joao at [joaopedro.fisicauerj@gmail.com](mailto:joaopedro.fisicauerj@gmail.com) and include
+your GitHub username. Say whether you plan to rerun the analysis or also
+contribute changes. Access is granted to your own GitHub account through a
+collaborator invitation; accept the invitation before cloning.
+
+Each person uses their own authentication, such as a GitHub SSH key or a
+compatible personal access token. Creating a token does not grant access to a
+private repository that the account cannot already access. The email request
+is for repository access and setup help; the owner's personal token is not
+shared with collaborators.
+
+For this private repository owned by a personal account, GitHub collaborator
+invitations grant both read and write access. Proposed source changes should
+still use a separate branch and pull request. See
+[GitHub's personal-repository permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository).
+
+Cloning downloads the project. A commit records a change locally. Sending that
+commit to GitHub with `git push` also requires repository write permission and
+an authentication method that allows writes. Running the analysis does not
+require a commit or push. See [contributing changes](REPOSITORY.md#contributing-changes).
+
 ## HTTPS for the repository owner
 
 For `jgomespi`, an HTTPS clone can use a fine-grained personal access token
@@ -55,10 +78,15 @@ Each colleague needs access to the private repository through their own GitHub
 account, after accepting the collaborator invitation. They must authenticate as
 themselves. The owner's token must not be shared.
 
-The owner-specific fine-grained token instructions above are not a universal
-collaborator setup. GitHub documents limitations for fine-grained tokens used as
-repository/outside collaborators. An already configured GitHub SSH connection
-is an alternative for collaborators, using their own account's key:
+For collaborators, this guide uses SSH with their own GitHub account's key.
+GitHub documents limitations for fine-grained tokens used as repository/outside
+collaborators, so the owner's token-creation example above is not a universal
+collaborator setup. If HTTPS is required, GitHub also documents personal access
+tokens (classic) with the `repo` scope for private Git operations. Those tokens
+have broader scope than the owner example; configure authentication for the
+account and access actually needed. No collaborator needs the owner's token.
+
+With GitHub SSH authentication already configured, clone using:
 
 ```bash
 (

@@ -8,6 +8,10 @@ efficiency and mixing-production code. Other physics projects are outside its sc
 Start with **[the reproduction guide](docs/REPRODUCE.md)**. It explains the
 physics goal, each program, the input contracts, and the exact execution order.
 
+This repository is private. To request access, email [joaopedro.fisicauerj@gmail.com](mailto:joaopedro.fisicauerj@gmail.com)
+with your GitHub username. After accepting the invitation, authenticate with
+your own GitHub account; see [the access guide](docs/GITHUB_ACCESS.md).
+
 ## Run on lxplus
 
 First complete [GitHub authentication on lxplus](docs/GITHUB_ACCESS.md).
@@ -31,8 +35,8 @@ this terminal session.
 
 The block stops if cloning fails. After a successful clone, it tests CERN
 reads without the analysis Python stack.
-The recorded profile points to Joao's inputs; access by other CMS accounts is
-still unverified. The original private AFS code directories are closed to other
+The recorded profile passed the owner access check for all 18 ROOT hashes and
+772 mixing reads. Access by other CMS accounts is still unverified. The original private AFS code directories are closed to other
 ordinary accounts, and are not required by the checkout. Follow
 **[CERN access and input storage](docs/CERN_ACCESS.md)** before running physics.
 Select `JPSIDSTAR_PYTHON` explicitly and pass the verified profile with `--paths`.
