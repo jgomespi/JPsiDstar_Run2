@@ -47,6 +47,10 @@ storage. This repository is private; cloning requires GitHub access and an
 authenticated Git connection. See the guide for runtime requirements and
 input access.
 
+For a fresh full execution and the remaining acceptance tests, follow
+[the validation procedure](docs/VALIDATION.md). It distinguishes a computational
+pass from historical-slide reproduction and access by other CMS accounts.
+
 ## Entry points
 
 | Task | Entry point |

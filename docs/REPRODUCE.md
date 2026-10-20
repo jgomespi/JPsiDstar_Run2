@@ -82,6 +82,10 @@ The older `template_fit.py`, notebook generator, KDE alternatives, alternative
 fit configurations and historical scan scripts are not needed by these selected
 notebooks and are excluded.
 
+The exact owner launch, monitoring commands and independent-account tests are
+collected in [VALIDATION.md](VALIDATION.md). Use that procedure when checking
+a fresh release checkout.
+
 ## Verify access and the interpreter before running physics
 
 First run the standard-library access test. It does not need the analysis stack:
