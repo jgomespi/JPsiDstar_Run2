@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_REPORTED_NOMINAL_REPRODUCTION_PASS_REBUILT_772",
+  "reported_date": "2026-10-22",
+  "evidence_source": "Owner-supplied lxplus launch, progress and completion transcripts; no direct CERN filesystem access by the assistant.",
+  "source_commit": "7b0241a54bf07e98fef90fa1b36154737cc76e51",
+  "source_commit_evidence": "Launch transcript fast-forwarded to 7b0241a and passed the clean-checkout guard; the launch .log.commit sidecar has not been collected.",
+  "account": "jgomespi",
+  "host": "lxplus9103.cern.ch",
+  "run_directory": "runs/nominal_recovery_20261022T172213Z",
+  "requested_stage": "nominal",
+  "mixing_reference": "rebuilt-772",
+  "hash_mixing_requested": true,
+  "python": "3.10.20",
+  "systematics": {
+    "regenerated_in_this_attempt": false,
+    "directory": "runs/validation_20261020T112904Z/efficiency_systematics",
+    "source_commit": "96f054f90bee435de2f2e2313209f7630a655eba",
+    "completed_notebook_metadata_checked": true,
+    "covariance_summary_and_three_nonempty_matrix_files_checked": true,
+    "evidence": "Owner launch precheck passed before starting a new nominal directory."
+  },
+  "preflight": {
+    "required_imports": "PASS",
+    "frozen_root_hashes": "PASS",
+    "root_inputs": 18,
+    "exact_mixing_file_set": "PASS",
+    "mixing_files": 772,
+    "every_mixing_file_opened_and_read": true,
+    "full_mixing_hash_inventory_collected_by_assistant": false
+  },
+  "observed_run_status": {
+    "status": "completed",
+    "phase": "complete",
+    "host": "lxplus9103.cern.ch",
+    "launcher_pid": 1359647,
+    "last_update_utc": "2026-10-22T20:18:53.465076+00:00",
+    "completed": true,
+    "numerical_validation_passed": true
+  },
+  "observed_notebook_execution": {
+    "completed": true,
+    "last_completed_cell": 69,
+    "code_cells_executed": 42,
+    "elapsed_seconds": 10443.074657678604
+  },
+  "observed_validator_console": {
+    "selected_mixing_reference": "rebuilt-772",
+    "selected_reference_validation": "PASS",
+    "historical_numerical_reference": "DIFFERS",
+    "historical_result_contract": "NOT REPRODUCED",
+    "full_final_slide_reproduction": "PENDING combination provenance",
+    "report": "runs/nominal_recovery_20261022T172213Z/nominal/reproduction_validation_rebuilt_772.json"
+  },
+  "observed_layout_audit": {
+    "strict_mode": true,
+    "final_strict_layout_audit": "PASS",
+    "failures": 0
+  },
+  "accepted_as_completed_nominal_reproduction": true,
+  "fresh_nominal_calculation_not_saved_output_revalidation": true,
+  "fresh_all_stage_execution": false,
+  "independent_cms_account_test": false,
+  "portable_runtime_installation_test": false,
+  "full_slide_27_reproduced": false,
+  "individual_numerical_values_collected": false,
+  "original_result_references_and_tolerances_changed": false,
+  "remaining_work": [
+    "Retain the full validation JSON, environment/input reports and covariance fingerprints with this run; individual new numerical values have not yet been supplied.",
+    "Test access, imports and numerical reproduction with another CMS account and a maintained input/runtime location.",
+    "Recover or establish the combined template/DD calculation and shared covariance before claiming the final slide is reproduced.",
+    "Complete the selected-event/sWeight production provenance before claiming reproduction from raw data."
+  ]
+}

@@ -203,6 +203,13 @@ on lxplus in `runs/nominal_reproduction_002`, reusing the completed systematics
 stage. Template results reproduce the historical reference. Its small DD shift
 was traced to the complete mixing pool versus the historical incomplete cache.
 
+On 22 October, `runs/nominal_recovery_20261022T172213Z` at source commit
+`7b0241a` completed a second fresh nominal calculation and passed `rebuilt-772`.
+It used the completed 20 October covariance stage and the owner's existing
+Python environment. The strict final figure-layout audit also passed.
+See [the run record](../reference/lxplus_nominal_recovery_20261022.json) for the observed completion fields
+and the limits of this owner-account test.
+
 ## Regenerate the covariance inputs as well
 
 ```bash
@@ -339,8 +346,9 @@ not change.
 `reference/mixing_reproduction_contracts.json` preserves both numerical input
 references and their evidence. The historical result is still the reference for
 the 30 September presentation. The complete-pool record is a computational
-regression baseline established from one observed rebuild, not an automatic
-update of the slide or publication result. The identity of the failed historical
+regression baseline established from the 19 October rebuild and passed by a
+second fresh nominal calculation on 22 October. This does not automatically
+update the slide or publication result. The identity of the failed historical
 file and the historical cache hash have not been recovered, so exact
 regeneration of that cache from raw mixing inputs is not established.
 

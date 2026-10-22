@@ -9,7 +9,7 @@ covariance bundle, and the 772-file mixing pool.
 |---|---|---|
 | Current `FINAL_NOMINAL_RUN2_JPsiDstar_TemplateFit_DataDriven.ipynb` | Keep as `analysis/nominal.ipynb` | Contains the current fit, DD extraction, uncertainty propagation and figure production |
 | Archived `JPsiDstar_Systematics_EfficiencyYearBinning_20260904.ipynb` | Keep as `analysis/efficiency_systematics.ipynb` | Produces the matrices required by the nominal notebook |
-| `execute_notebook_stdlib.py` | Keep unchanged | Existing notebook execution mechanism |
+| `execute_notebook_stdlib.py` | Keep, with execution-record updates | Original shared-namespace execution; live logs and atomic completed-cell checkpoints added |
 | `build_final_run2_notebook.py` | Exclude | Builds a previous HIST/KDE notebook from two historical baselines; the current nominal notebook runs directly |
 | Legacy `template_fit.py` | Exclude | Neither selected notebook imports or executes it |
 | KDE notebooks, alternative 1-/3-parameter configurations, old fit directories | Exclude | Superseded alternatives are not runtime dependencies of the selected nominal analysis |
@@ -121,3 +121,24 @@ remained explicitly different. This confirmation did not rerun the notebooks.
 Native presentation notes and comments were also checked for the missing
 combination; neither supplied it. The original combination calculation remains
 a source-provenance blocker.
+
+## Fresh nominal recovery on 22 October 2026
+
+The full `validation_20261020T112904Z` attempt remains incomplete, with an
+undetermined termination cause. Its completed efficiency-systematics notebook
+and covariance files passed the recovery precheck.
+
+At commit `7b0241a`, the owner then ran the nominal notebook from its first cell
+in `runs/nominal_recovery_20261022T172213Z`. All 42 code cells completed, the
+strict final layout audit passed with zero failures, and the automatic
+`rebuilt-772` numerical validation passed. Live progress and completed-cell
+checkpoints were observed. No scientific notebook, seed, production count,
+reference number or numerical tolerance changed for this recovery.
+
+This second nominal calculation is separate from the 19 October baseline.
+It reused the completed 20 October systematics stage and the same owner's
+runtime; it is not a fresh `all` run or an access test under another CMS identity.
+The record in [lxplus_nominal_recovery_20261022.json](../reference/lxplus_nominal_recovery_20261022.json) preserves
+the supplied terminal evidence and distinguishes it from uncollected full
+result files. Historical-cache identity, final-slide combination and portable
+shared inputs/runtime remain open.

@@ -79,17 +79,21 @@ sigma_eff reproduce the historical reference. The complete mixing rebuild reads
 this changes DD f_DPS from 0.3404222 to 0.3409443. Both input references and the
 algebraic explanation are preserved. The launcher validates complete rebuilds
 against the explicit `rebuilt-772` reference and still reports the historical
-difference. The selected-reference check has also passed on lxplus. This baseline
-comes from one observed CERN rebuild; rechecking its saved outputs is not a second
-independent execution. See the guide for the
-quick validation command. The final-slide combination provenance remains pending.
+difference. The baseline was established from the 19 October CERN calculation.
+A second fresh nominal execution at commit `7b0241a` completed on 22 October
+and passed `rebuilt-772`, including the strict final figure-layout audit.
+It ran from the first cell in a new directory and reused the completed
+20 October efficiency-systematics stage. This is an owner-account numerical
+reproduction, not a new `all` execution or an independent CMS-account test.
+See [the completed-run record](reference/lxplus_nominal_recovery_20261022.json) and
+[the validation guide](docs/VALIDATION.md).
+The final-slide combination provenance remains pending.
 
-The independent run started on 20 October is recorded as
+The full run started on 20 October remains recorded as
 [incomplete](reference/lxplus_validation_20261020_incomplete_20261022.json).
-Its completed covariance stage can be checked and reused for a fresh nominal
-run using [the recovery procedure](docs/VALIDATION.md#recover-using-the-completed-covariance-stage).
-The launcher now publishes live status and synchronizes open logs; notebook
-checkpoints preserve completed cells. A fresh CERN numerical pass is still required.
+The successful nominal recovery is separate evidence; it does not change that
+earlier attempt's status. Live status, synchronized logs and completed-cell
+checkpoints were observed during the recovery.
 
 ## Repository origin
 

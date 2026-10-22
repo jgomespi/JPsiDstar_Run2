@@ -13,8 +13,11 @@ mixing pool. The earlier CERN execution completed the systematics and nominal
 notebooks in the previous release checkout. Its saved outputs passed the
 explicit `rebuilt-772` reference.
 
-The current checkout still needs a fresh full execution, an independent CMS
-account test, and a validated portable runtime/input location. The exact
+A new nominal calculation in this checkout completed on 22 October at commit
+`7b0241a` and passed the `rebuilt-772` reference. It reused the completed
+20 October covariance stage, rather than repeating `all`.
+An independent CMS account test and a validated portable runtime/input
+location remain pending. The exact
 historical 771-file cache and the combined result in slide 27 are unresolved.
 Raw-data production of the exact selected ROOT/sWeight inputs is also not
 fully established. See [REPRODUCE.md](REPRODUCE.md) for the scientific scope.
@@ -27,6 +30,34 @@ run or numerical-validation report. The cause is undetermined. Preserve this
 attempt as recorded in
 [the incomplete-run evidence](../reference/lxplus_validation_20261020_incomplete_20261022.json);
 it is not an accepted independent second rebuild.
+
+## Completed owner nominal recovery on 22 October 2026
+
+The owner's terminal output records `nominal_recovery_20261022T172213Z` on
+`lxplus9103.cern.ch` at source commit `7b0241a`. Imports and the 18-ROOT/exact
+772-file preflight passed. The launch requested `--hash-mixing`.
+The nominal notebook ran from its first cell and completed all 42 code cells,
+with last completed cell 69, in about 2 h 54 min. The strict final layout audit
+passed with zero failures.
+
+The final launcher record has `status: completed`, `completed: true` and
+`numerical_validation_passed: true`. The validator printed
+`Selected-reference validation: PASS` for `rebuilt-772`.
+This is a fresh nominal calculation, beyond the 19 October baseline; it is
+not just a repeat validation of saved outputs. Its covariance inputs came
+from the completed systematics stage of the incomplete 20 October run,
+after checking the notebook completion flag and three nonempty matrix files.
+
+See [the machine-readable evidence](../reference/lxplus_nominal_recovery_20261022.json).
+The record summarizes owner-supplied transcripts; the full new validation
+JSON and mixing hash inventory have not yet been collected here, so no
+individual new fit values are inferred from the regression reference.
+
+The same validator still reports the historical result as different and the
+final-slide combination as pending. Access from another CMS account, a fresh
+portable environment installation, a new uninterrupted `all` execution, and
+raw-data-to-selected-ROOT/sWeight production are separate unverified scopes.
+Preserve both run directories; the earlier attempt remains incomplete.
 
 ## Owner: update and start a fresh full run
 
@@ -128,8 +159,8 @@ These changes affect execution records and persistence. Notebook source,
 replica counts, seeds, fit settings and numerical tolerances are preserved.
 Local tests exercise live logs, real SIGTERM handling, a checkpoint surviving
 a killed next cell, and atomic JSON replacement failure. The updated launcher
-still needs a completed CERN numerical reproduction. An already running
-process retains its loaded source; update only after that attempt has ended.
+completed the owner nominal recovery described above. A running process retains
+its loaded source; update the checkout only after that attempt has ended.
 
 ## Recover using the completed covariance stage
 

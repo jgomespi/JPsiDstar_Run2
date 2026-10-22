@@ -66,7 +66,14 @@ XRootD authorization. A failed runtime-archive read does not by itself mean
 that the final-fit event files are inaccessible; inspect `inputs` and
 `runtime_files` separately.
 
-For preservation, the next owner step is to collect complete content fingerprints:
+The owner's nominal recovery on 22 October passed imports, input preflight and
+the `rebuilt-772` calculation after requesting `--hash-mixing`.
+See [the run record](../reference/lxplus_nominal_recovery_20261022.json).
+Retain that run's `input_preflight.json` as the complete mixing-content inventory;
+its full JSON has not yet been collected here. This later owner success does
+not establish access for another CMS account or fingerprint the Condor runtime.
+
+For preservation of both mixing and runtime contents, use a new report path:
 
 ```bash
 PYTHONNOUSERSITE=1 /usr/bin/python3 scripts/check_cern_access.py \

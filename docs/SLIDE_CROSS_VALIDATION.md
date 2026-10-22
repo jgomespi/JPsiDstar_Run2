@@ -56,3 +56,18 @@ The separate determinations share data and a fitted-purity correction. A new
 inverse-variance average or product of independent likelihoods would introduce
 a statistical assumption; matching rounded slide values would not prove its
 historical provenance. No such replacement was added during synchronization.
+
+## Fresh nominal reproduction on 22 October 2026
+
+The owner completed a new nominal calculation at source commit `7b0241a`
+using the completed 20 October efficiency-systematics stage.
+The automatic `rebuilt-772` validation and strict final layout audit passed;
+see [the run record](../reference/lxplus_nominal_recovery_20261022.json).
+This confirms a second nominal execution against the complete-pool baseline.
+The full new numerical-validation JSON has not yet been supplied, so this
+record does not insert inferred fit values into the historical table above.
+
+The validator continues to report `Historical numerical reference: DIFFERS`
+and `Full final-slide reproduction: PENDING combination provenance`.
+The numerical pass does not establish the slide's combined f_DPS or sigma_eff,
+or resolve the historical 771-file cache.
