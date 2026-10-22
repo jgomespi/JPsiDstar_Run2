@@ -208,7 +208,9 @@ On 22 October, `runs/nominal_recovery_20261022T172213Z` at source commit
 It used the completed 20 October covariance stage and the owner's existing
 Python environment. The strict final figure-layout audit also passed.
 See [the run record](../reference/lxplus_nominal_recovery_20261022.json) for the observed completion fields
-and the limits of this owner-account test.
+and the limits of this owner-account test. The subsequently supplied
+[complete validation JSON](../reference/lxplus_nominal_recovery_20261022_validation.json) confirms
+45 passing selected-reference checks and preserves the measured new values.
 
 ## Regenerate the covariance inputs as well
 

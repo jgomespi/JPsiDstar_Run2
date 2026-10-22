@@ -49,9 +49,31 @@ from the completed systematics stage of the incomplete 20 October run,
 after checking the notebook completion flag and three nonempty matrix files.
 
 See [the machine-readable evidence](../reference/lxplus_nominal_recovery_20261022.json).
-The record summarizes owner-supplied transcripts; the full new validation
-JSON and mixing hash inventory have not yet been collected here, so no
-individual new fit values are inferred from the regression reference.
+The complete [validation JSON](../reference/lxplus_nominal_recovery_20261022_validation.json) and launch
+commit sidecar were subsequently supplied. All 45 selected-reference checks
+passed: 19 result/configuration checks, 14 mixing-input checks and 12 DD-region
+checks. The sidecar confirms the source commit. The JSON is preserved with
+formatting and Markdown-escape normalization; it is not an original-file
+byte export. The complete mixing hash inventory remains to be collected.
+
+The new values are measured outputs of this execution:
+
+| Quantity | 22 October nominal result |
+|---|---:|
+| Template f_DPS | 0.37915808026871733 |
+| Template total error down / up | 0.06414711784429375 / 0.072232664949985 |
+| DD f_DPS | 0.3409443201707163 |
+| DD total standard uncertainty | 0.05512970222561837 |
+| Template-based sigma_eff | 7.673028787623249 mb |
+| GOF toy p-value | 0.5835416458354165 |
+| Successfully loaded mixing files / failures | 772 / 0 |
+| Successful GOF toys | 10,000 |
+
+Template and DD f_DPS differ from the 19 October execution by about
+1.20e-13 and 3.07e-14 in absolute value, respectively.
+The historical numerical comparison passes 18 of 19 checks; DD f_DPS is the
+only failing numerical item against the 771-file cache. The input summary
+also differs by construction. Result references and tolerances are unchanged.
 
 The same validator still reports the historical result as different and the
 final-slide combination as pending. Access from another CMS account, a fresh

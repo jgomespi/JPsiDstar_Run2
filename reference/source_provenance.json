@@ -251,7 +251,12 @@
     "latest_nominal_source_commit": "7b0241a54bf07e98fef90fa1b36154737cc76e51",
     "latest_nominal_covariance_stage": "REUSED_COMPLETED_20_OCTOBER_SYSTEMATICS; NOT_A_FRESH_ALL_RUN",
     "fresh_nominal_executions_observed": 2,
-    "independent_cms_account_numerical_reproduction": "PENDING"
+    "independent_cms_account_numerical_reproduction": "PENDING",
+    "latest_nominal_validation_report": "reference/lxplus_nominal_recovery_20261022_validation.json",
+    "latest_nominal_source_commit_verified_from_launch_sidecar": true,
+    "latest_nominal_selected_checks": "45_OF_45_PASS: 19_RESULT, 14_MIXING_INPUT, 12_DD_REGION",
+    "latest_nominal_historical_checks": "18_OF_19_PASS; ONLY_DD_CENTRAL_DIFFERS_FROM_HISTORICAL_771_FILE_CACHE",
+    "latest_nominal_individual_values_recorded": true
   },
   "access_portability_update": {
     "date_utc": "2026-10-20",

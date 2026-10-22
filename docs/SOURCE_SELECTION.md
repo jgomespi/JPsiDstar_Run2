@@ -139,6 +139,11 @@ This second nominal calculation is separate from the 19 October baseline.
 It reused the completed 20 October systematics stage and the same owner's
 runtime; it is not a fresh `all` run or an access test under another CMS identity.
 The record in [lxplus_nominal_recovery_20261022.json](../reference/lxplus_nominal_recovery_20261022.json) preserves
-the supplied terminal evidence and distinguishes it from uncollected full
-result files. Historical-cache identity, final-slide combination and portable
-shared inputs/runtime remain open.
+the supplied terminal evidence. The complete
+[validation JSON](../reference/lxplus_nominal_recovery_20261022_validation.json) and launch commit sidecar
+were subsequently received. All 45 selected-reference checks pass, and the
+sidecar confirms source commit `7b0241a`. The report retains the original
+reference values, tolerances and historical comparison. Its JSON formatting
+and Markdown escapes were normalized; the full environment and input hash
+reports remain to be collected. Historical-cache identity, final-slide
+combination and portable shared inputs/runtime remain open.

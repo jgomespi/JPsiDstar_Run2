@@ -64,8 +64,12 @@ using the completed 20 October efficiency-systematics stage.
 The automatic `rebuilt-772` validation and strict final layout audit passed;
 see [the run record](../reference/lxplus_nominal_recovery_20261022.json).
 This confirms a second nominal execution against the complete-pool baseline.
-The full new numerical-validation JSON has not yet been supplied, so this
-record does not insert inferred fit values into the historical table above.
+The subsequently supplied [complete validation JSON](../reference/lxplus_nominal_recovery_20261022_validation.json)
+passes all 45 selected-reference checks. The new template f_DPS is
+0.37915808026871733 and DD f_DPS is 0.3409443201707163 with total standard
+uncertainty 0.05512970222561837. These measured values agree with the
+19 October complete-pool calculation to numerical precision.
+The historical table above continues to describe the trusted presentation.
 
 The validator continues to report `Historical numerical reference: DIFFERS`
 and `Full final-slide reproduction: PENDING combination provenance`.

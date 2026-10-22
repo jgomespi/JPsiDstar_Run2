@@ -2,9 +2,9 @@
   "schema_version": 1,
   "status": "OWNER_REPORTED_NOMINAL_REPRODUCTION_PASS_REBUILT_772",
   "reported_date": "2026-10-22",
-  "evidence_source": "Owner-supplied lxplus launch, progress and completion transcripts; no direct CERN filesystem access by the assistant.",
+  "evidence_source": "Owner-supplied lxplus launch, progress and completion transcripts, followed by the launch commit sidecar and complete validation JSON pasted as Markdown; no direct CERN filesystem access by the assistant.",
   "source_commit": "7b0241a54bf07e98fef90fa1b36154737cc76e51",
-  "source_commit_evidence": "Launch transcript fast-forwarded to 7b0241a and passed the clean-checkout guard; the launch .log.commit sidecar has not been collected.",
+  "source_commit_evidence": "The supplied launch .log.commit sidecar contains 7b0241a54bf07e98fef90fa1b36154737cc76e51, confirming the earlier clean-checkout launch transcript.",
   "account": "jgomespi",
   "host": "lxplus9103.cern.ch",
   "run_directory": "runs/nominal_recovery_20261022T172213Z",
@@ -63,12 +63,59 @@
   "independent_cms_account_test": false,
   "portable_runtime_installation_test": false,
   "full_slide_27_reproduced": false,
-  "individual_numerical_values_collected": false,
+  "individual_numerical_values_collected": true,
   "original_result_references_and_tolerances_changed": false,
   "remaining_work": [
-    "Retain the full validation JSON, environment/input reports and covariance fingerprints with this run; individual new numerical values have not yet been supplied.",
+    "Retain the complete environment/input reports and covariance fingerprints with this run; the launch commit and individual validation values are now recorded.",
     "Test access, imports and numerical reproduction with another CMS account and a maintained input/runtime location.",
     "Recover or establish the combined template/DD calculation and shared covariance before claiming the final slide is reproduced.",
     "Complete the selected-event/sWeight production provenance before claiming reproduction from raw data."
-  ]
+  ],
+  "validation_report": {
+    "repository_path": "reference/lxplus_nominal_recovery_20261022_validation.json",
+    "source_run_report": "runs/nominal_recovery_20261022T172213Z/nominal/reproduction_validation_rebuilt_772.json",
+    "supplied_as": "Complete JSON in the owner's terminal transcript.",
+    "normalization": "Reformatted as valid JSON after normalizing Markdown-escaped D* labels and nonbreaking indentation spaces; this is not a byte-identical export of the original CERN file.",
+    "selected_checks": {
+      "result": 19,
+      "mixing_input": 14,
+      "dd_region": 12,
+      "total": 45,
+      "all_passed": true
+    },
+    "historical_comparison": {
+      "passed": 18,
+      "total": 19,
+      "failed_item": "data_driven_fDPS"
+    },
+    "full_mixing_hash_inventory_included": false
+  },
+  "observed_validation_fields": {
+    "fDPS": 0.37915808026871733,
+    "stat_down": 0.0206570567080019,
+    "stat_up": 0.020563779343222732,
+    "total_down": 0.06414711784429375,
+    "total_up": 0.072232664949985,
+    "data_driven_fDPS": 0.3409443201707163,
+    "data_driven_total_sigma": 0.05512970222561837,
+    "gof_toy_pvalue": 0.5835416458354165,
+    "high_statistics_mode": true,
+    "actual_fit_grid": "4x4",
+    "number_fit_parameters": 1,
+    "gof_toys_requested": 10000,
+    "gof_toys_successful": 10000,
+    "template_based_sigma_eff_mb": 7.673028787623249,
+    "template_based_sigma_eff_total_error_down_mb": 2.5102526830828875,
+    "template_based_sigma_eff_total_error_up_mb": 2.6898182998255744,
+    "region_dy_min": 2.1999999999999997,
+    "region_dphi_min": 0,
+    "region_dphi_max": 1
+  },
+  "differences_from_19_october_nominal": {
+    "fDPS": -1.1957101975212936e-13,
+    "data_driven_fDPS": -3.069766663088558e-14,
+    "data_driven_total_sigma": 1.664640647547344e-14,
+    "template_based_sigma_eff_mb": 2.4202861936828413e-12
+  },
+  "publication_reportability": "PROFILE_PASSES_BUT_REMAINING_DIFFERENTIAL_SYSTEMATICS_PENDING"
 }

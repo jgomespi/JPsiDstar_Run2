@@ -1,0 +1,472 @@
+{
+  "mixing_reference": "rebuilt-772",
+  "reference_description": "First observed complete rebuild of all 772 mixing files; a computational regression baseline, not a replacement publication result",
+  "reference_evidence": "Joao's lxplus9114 terminal output on 19 October 2026: runs/nominal_reproduction_002/nominal/reproduction_validation.json, mixed_template_summary.csv and selected data_driven_region_scan.csv row",
+  "current_code_reference_passed": true,
+  "historical_numerical_reference_passed": false,
+  "historical_input_summary_passed": false,
+  "historical_result_contract_passed": false,
+  "checks": [
+    {
+      "item": "fDPS",
+      "value": 0.37915808026871733,
+      "reference": 0.37915808026897657,
+      "absolute_tolerance": 0.00002,
+      "passed": true
+    },
+    {
+      "item": "stat_down",
+      "value": 0.0206570567080019,
+      "reference": 0.020657056697378117,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "stat_up",
+      "value": 0.020563779343222732,
+      "reference": 0.020563779350052037,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "total_down",
+      "value": 0.06414711784429375,
+      "reference": 0.06414711783114913,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "total_up",
+      "value": 0.072232664949985,
+      "reference": 0.07223266494058209,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "data_driven_fDPS",
+      "value": 0.3409443201707163,
+      "reference": 0.340944320170747,
+      "absolute_tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "item": "data_driven_total_sigma",
+      "value": 0.05512970222561837,
+      "reference": 0.05512970222560172,
+      "absolute_tolerance": 0.001,
+      "passed": true
+    },
+    {
+      "item": "gof_toy_pvalue",
+      "value": 0.5835416458354165,
+      "reference": 0.5835416458354165,
+      "absolute_tolerance": 0.014788402360821816,
+      "passed": true
+    },
+    {
+      "item": "high_statistics_mode",
+      "value": true,
+      "reference": true,
+      "passed": true
+    },
+    {
+      "item": "actual_fit_grid",
+      "value": "4x4",
+      "reference": "4x4",
+      "passed": true
+    },
+    {
+      "item": "number_fit_parameters",
+      "value": 1,
+      "reference": 1,
+      "passed": true
+    },
+    {
+      "item": "gof_toys_requested",
+      "value": 10000,
+      "reference": 10000,
+      "passed": true
+    },
+    {
+      "item": "gof_toys_successful",
+      "value": 10000,
+      "reference": 10000,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_mb",
+      "value": 7.673028787623249,
+      "reference": 7.673028787618003,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_total_error_down_mb",
+      "value": 2.5102526830828875,
+      "reference": 2.510252683015156,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_total_error_up_mb",
+      "value": 2.6898182998255744,
+      "reference": 2.6898182995991258,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "region_dy_min",
+      "value": 2.1999999999999997,
+      "reference": 2.2,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    },
+    {
+      "item": "region_dphi_min",
+      "value": 0,
+      "reference": 0,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    },
+    {
+      "item": "region_dphi_max",
+      "value": 1,
+      "reference": 1,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    }
+  ],
+  "mixing_input_checks": [
+    {
+      "item": "Mixing files found",
+      "value": 772,
+      "reference": 772,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Mixing files loaded",
+      "value": 772,
+      "reference": 772,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Mixing files failed",
+      "value": 0,
+      "reference": 0,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Raw J/psi candidates seen",
+      "value": 74909269,
+      "reference": 74909269,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Raw D* candidates seen",
+      "value": 1074528,
+      "reference": 1074528,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Selected J/psi candidates seen",
+      "value": 52182493,
+      "reference": 52182493,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Selected D* candidates seen",
+      "value": 987606,
+      "reference": 987606,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "J/psi reservoir retained",
+      "value": 750000,
+      "reference": 750000,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "D* reservoir retained",
+      "value": 250000,
+      "reference": 250000,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "D* duplicates removed",
+      "value": 3082,
+      "reference": 3082,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Mixed pairs",
+      "value": 2000000,
+      "reference": 2000000,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Mixing veto mode",
+      "value": "file_key",
+      "reference": "file_key",
+      "passed": true
+    },
+    {
+      "item": "Rejected same-source draws",
+      "value": 3064,
+      "reference": 3064,
+      "absolute_tolerance": 0,
+      "passed": true
+    },
+    {
+      "item": "Mixing cache version",
+      "value": 1,
+      "reference": 1,
+      "absolute_tolerance": 0,
+      "passed": true
+    }
+  ],
+  "dd_region_checks": [
+    {
+      "item": "DD region: dy_min",
+      "value": 2.1999999999999997,
+      "reference": 2.1999999999999997,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: dphi_min",
+      "value": 0,
+      "reference": 0,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: dphi_max",
+      "value": 1,
+      "reference": 1,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: purity",
+      "value": 0.8211326164580073,
+      "reference": 0.8211326164580819,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: data_region_fraction",
+      "value": 0.01823661381689031,
+      "reference": 0.018236613816890297,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: mixed_region_fraction",
+      "value": 0.043921184583158114,
+      "reference": 0.043921184583158114,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: sps_region_fraction",
+      "value": 0.005414094870363498,
+      "reference": 0.005414094870363498,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: dps_mc_region_fraction",
+      "value": 0.04069759335138631,
+      "reference": 0.04069759335138631,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: f_before_closure",
+      "value": 0.3409443201707163,
+      "reference": 0.340944320170747,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD region: f_corrected",
+      "value": 0.36794997408089475,
+      "reference": 0.3679499740809279,
+      "absolute_tolerance": 1e-8,
+      "passed": true
+    },
+    {
+      "item": "DD normalization identity",
+      "value": 0.3409443201707163,
+      "reference": 0.34094432017071624,
+      "absolute_tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "item": "DD output/scan identity",
+      "value": 0.3409443201707163,
+      "reference": 0.3409443201707163,
+      "absolute_tolerance": 1e-10,
+      "passed": true
+    }
+  ],
+  "historical_comparison_checks": [
+    {
+      "item": "fDPS",
+      "value": 0.37915808026871733,
+      "reference": 0.37915808026897657,
+      "absolute_tolerance": 0.00002,
+      "passed": true
+    },
+    {
+      "item": "stat_down",
+      "value": 0.0206570567080019,
+      "reference": 0.020657056697378117,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "stat_up",
+      "value": 0.020563779343222732,
+      "reference": 0.020563779350052037,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "total_down",
+      "value": 0.06414711784429375,
+      "reference": 0.06414711783114913,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "total_up",
+      "value": 0.072232664949985,
+      "reference": 0.07223266494058209,
+      "absolute_tolerance": 0.0001,
+      "passed": true
+    },
+    {
+      "item": "data_driven_fDPS",
+      "value": 0.3409443201707163,
+      "reference": 0.34042216309147616,
+      "absolute_tolerance": 0.0005,
+      "passed": false
+    },
+    {
+      "item": "data_driven_total_sigma",
+      "value": 0.05512970222561837,
+      "reference": 0.05506344505011867,
+      "absolute_tolerance": 0.001,
+      "passed": true
+    },
+    {
+      "item": "gof_toy_pvalue",
+      "value": 0.5835416458354165,
+      "reference": 0.5835416458354165,
+      "absolute_tolerance": 0.014788402360821816,
+      "passed": true
+    },
+    {
+      "item": "high_statistics_mode",
+      "value": true,
+      "reference": true,
+      "passed": true
+    },
+    {
+      "item": "actual_fit_grid",
+      "value": "4x4",
+      "reference": "4x4",
+      "passed": true
+    },
+    {
+      "item": "number_fit_parameters",
+      "value": 1,
+      "reference": 1,
+      "passed": true
+    },
+    {
+      "item": "gof_toys_requested",
+      "value": 10000,
+      "reference": 10000,
+      "passed": true
+    },
+    {
+      "item": "gof_toys_successful",
+      "value": 10000,
+      "reference": 10000,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_mb",
+      "value": 7.673028787623249,
+      "reference": 7.673028787618003,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_total_error_down_mb",
+      "value": 2.5102526830828875,
+      "reference": 2.510252683015156,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "template_based_sigma_eff_total_error_up_mb",
+      "value": 2.6898182998255744,
+      "reference": 2.6898182995991258,
+      "absolute_tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "item": "region_dy_min",
+      "value": 2.1999999999999997,
+      "reference": 2.2,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    },
+    {
+      "item": "region_dphi_min",
+      "value": 0,
+      "reference": 0,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    },
+    {
+      "item": "region_dphi_max",
+      "value": 1,
+      "reference": 1,
+      "absolute_tolerance": 1e-9,
+      "passed": true
+    }
+  ],
+  "mixing_shift": {
+    "historical_files_loaded": 771,
+    "observed_files_loaded": "772",
+    "historical_mixed_region_fraction": 0.04398855316237564,
+    "observed_mixed_region_fraction": 0.043921184583158114,
+    "historical_data_driven_fDPS": 0.34042216309147616,
+    "observed_data_driven_fDPS": 0.3409443201707163,
+    "difference_percentage_points": 0.052215707924013754,
+    "normalization_identity_fDPS": 0.34094432017071624
+  },
+  "full_slide_27_reproduced": false,
+  "unresolved": [
+    "Historical template/data-driven combination formula and covariance are not present in the collected code.",
+    "The collected code computes sigma_eff from template fDPS; the slide uses combined fDPS.",
+    "The identity of the one failed historical mixing input and the historical cache hash are not recorded."
+  ],
+  "publication_reportability": "PROFILE_PASSES_BUT_REMAINING_DIFFERENTIAL_SYSTEMATICS_PENDING",
+  "meaning": "A pass uses the explicitly selected mixing-input reference. The historical result and its comparison are preserved. Comparing saved results with a baseline established from this same run does not constitute a second independent rebuild or resolve pending physics inputs."
+}
