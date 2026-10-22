@@ -70,13 +70,52 @@ class NotebookRunnerTests(unittest.TestCase):
             self.assertIn(b'WAITING_FOR_RELEASE', buffers['stdout'])
             self.assertIn(b'progress 1/2', buffers['stderr'])
             self.assertIsNone(process.poll())
-            self.assertFalse(self.output.exists())
+            checkpoint = json.loads(self.output.read_text())
+            self.assertFalse(checkpoint['metadata']['stdlib_execution']['completed'])
+            self.assertIsNone(checkpoint['metadata']['stdlib_execution']['last_completed_cell'])
+            self.assertEqual(checkpoint['cells'][0]['outputs'], [])
             stdout, _ = process.communicate(input=b'\n', timeout=5)
             self.assertEqual(process.returncode, 0)
             self.assertIn(b'released', stdout)
             notebook = json.loads(self.output.read_text())
             self.assertEqual(notebook['cells'][0]['outputs'][0]['text'],
                              ['WAITING_FOR_RELEASE\n', 'released\n'])
+        finally:
+            if process.poll() is None:
+                process.kill()
+            process.communicate()
+
+    def test_completed_cell_survives_a_killed_next_cell(self):
+        self.notebook("value = 42\nprint('accepted cell')\n",
+                      "import sys\nprint('WAITING_IN_SECOND_CELL', flush=True)\n"
+                      "sys.stdin.readline()\n")
+        process = subprocess.Popen(self.command(), stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+        captured = b''
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                deadline = time.monotonic() + 5
+                while time.monotonic() < deadline:
+                    for key, _ in selector.select(timeout=0.1):
+                        data = os.read(key.fileobj.fileno(), 65536)
+                        if not data:
+                            selector.unregister(key.fileobj)
+                        captured += data
+                    if b'WAITING_IN_SECOND_CELL' in captured:
+                        break
+            self.assertIn(b'WAITING_IN_SECOND_CELL', captured)
+            self.assertIsNone(process.poll())
+            process.kill()
+            process.communicate(timeout=5)
+            checkpoint = json.loads(self.output.read_text())
+            metadata = checkpoint['metadata']['stdlib_execution']
+            self.assertFalse(metadata['completed'])
+            self.assertEqual(metadata['last_completed_cell'], 0)
+            self.assertEqual(metadata['code_cells_executed'], 1)
+            self.assertEqual(checkpoint['cells'][0]['outputs'][0]['text'], ['accepted cell\n'])
+            self.assertIsNone(checkpoint['cells'][1]['execution_count'])
+            self.assertEqual(checkpoint['cells'][1]['outputs'], [])
         finally:
             if process.poll() is None:
                 process.kill()

@@ -234,8 +234,12 @@ Use this command after the earlier process has exited. It preserves the first
 attempt and recomputes the nominal notebook from its first cell, while reusing
 the completed covariance stage. Inspect the outer log and
 `runs/nominal_002/nominal/execution.log` for progress. A finished run
-also has `run_status.json` and, with the current launcher defaults,
-`nominal/reproduction_validation_rebuilt_772.json`.
+has `completed: true` and `numerical_validation_passed: true` in
+`run_status.json`, plus a passing
+`nominal/reproduction_validation_rebuilt_772.json`. The status file now exists
+during execution as well. See [VALIDATION.md](VALIDATION.md) for the checked
+recovery command for the incomplete October attempt, host-aware monitoring,
+AFS log synchronization and the limits of notebook checkpoints.
 
 ## What happens inside the nominal notebook
 
@@ -281,9 +285,9 @@ Paths below are relative to the run directory printed by the launcher.
 |---|---|
 | `environment.json` | Interpreter, imports and installed distributions |
 | `input_preflight.json` | ROOT fingerprints and mixing input inventory |
-| `run_status.json` | Stage, paths, completion and numerical-validation status |
+| `run_status.json` | Live phase, host/PIDs, last update, paths, completion and numerical-validation status |
 | `efficiency_systematics/` | Regenerated covariance bundle when requested |
-| `nominal/execution.log` and `nominal/executed.ipynb` | Cell progress and saved notebook outputs |
+| `nominal/execution.log` and `nominal/executed.ipynb` | Live cell output and atomic checkpoints after completed cells; inspect metadata for completion |
 | `nominal/FINAL_NOMINAL_HIST_analysis_status.json` | Fit settings, central values, errors and analysis gates |
 | `nominal/final_fdps_results_FINAL.csv` | Separate template and DD results |
 | `nominal/mixed_template_summary.csv` | Actual input-read counts and mixing reservoir statistics |

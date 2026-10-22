@@ -19,6 +19,15 @@ historical 771-file cache and the combined result in slide 27 are unresolved.
 Raw-data production of the exact selected ROOT/sWeight inputs is also not
 fully established. See [REPRODUCE.md](REPRODUCE.md) for the scientific scope.
 
+The `validation_20261020T112904Z` attempt at source commit `96f054f` is
+incomplete. Its systematics notebook completed, and a Python stack sample
+showed nominal cell 49 running. On 22 October, the owner found neither original
+PID matching the run on its launch host, empty outer/nominal logs, and no final
+run or numerical-validation report. The cause is undetermined. Preserve this
+attempt as recorded in
+[the incomplete-run evidence](../reference/lxplus_validation_20261020_incomplete_20261022.json);
+it is not an accepted independent second rebuild.
+
 ## Owner: update and start a fresh full run
 
 The following block is for `jgomespi`, using the checkout and interpreter
@@ -86,11 +95,104 @@ notebook. Carriage-return progress updates are separated into log lines for
 readable `tail` output. Per-replica bars require the notebook's optional
 `tqdm` import to be available.
 
-This logging change does not modify the notebook, replica counts, random seeds,
-fit settings or references. It is covered by tests for live output, shared-cell
-state and partial-notebook capture on failure. A process already executing the
-previous runner keeps its loaded code. Finish that run before pulling this
-update; the existing run's recorded commit remains its source version.
+The launcher now writes `run_status.json` before starting the environment
+check. While waiting for environment, notebook and validation subprocesses,
+it publishes the status and synchronizes regular log files with `fsync` every
+30 seconds. It also publishes at stage transitions. The ROOT/mixing preflight
+runs in the launcher itself; its timestamp can remain unchanged during hashing.
+`phase`, `host`, `launcher_pid`, `child_pid` and `last_update_utc` describe the
+current observation. A heartbeat shows that the launcher is waiting; it is
+not a replica counter or a numerical validation pass.
+
+This matters on AFS: Python stream flushing can leave writes in the local
+client cache until the file is closed or synchronized. A log viewed from a
+different node may therefore look empty. See the OpenAFS documentation on
+[save-on-close semantics](https://docs.openafs.org/AdminGuide/HDRWQ29.html).
+The empty logs observed on the original launch host do not establish a cause
+for the incomplete October attempt.
+
+`nominal/executed.ipynb` is now an atomic checkpoint, written at startup and
+after every completed code cell. Inspect
+`metadata.stdlib_execution.completed` and `last_completed_cell`; the existence
+of that file alone does not mean the notebook finished. A failed cell also
+preserves its text output and error. Checkpoints preserve evidence; they do
+not serialize the live Python namespace or resume execution at the next cell.
+
+SIGTERM and keyboard interruption are recorded as `status: interrupted` when
+the launcher can handle the signal and write its output. The active child is
+terminated and waited for. SIGKILL, node loss and storage failure cannot be
+made to run finalization code: a stale `running` record must be checked on the
+recorded host, rather than interpreted as a successful or still-active run.
+
+These changes affect execution records and persistence. Notebook source,
+replica counts, seeds, fit settings and numerical tolerances are preserved.
+Local tests exercise live logs, real SIGTERM handling, a checkpoint surviving
+a killed next cell, and atomic JSON replacement failure. The updated launcher
+still needs a completed CERN numerical reproduction. An already running
+process retains its loaded source; update only after that attempt has ended.
+
+## Recover using the completed covariance stage
+
+The following owner-specific route checks the completed systematics notebook
+from the incomplete October run, verifies that the covariance JSON and its
+three matrix files exist, then starts the nominal notebook in a new directory.
+The nominal notebook runs from its first cell with production statistics,
+rebuilds the mixing pool and performs the normal numerical validation.
+The earlier directory remains evidence. If the covariance check fails, use
+the fresh `all` procedure above instead of reusing an incomplete bundle.
+
+```bash
+(
+  set -euo pipefail
+  cd /afs/cern.ch/user/j/jgomespi/private/workspace/JPsiDstar_Run2
+
+  env -u GIT_ASKPASS -u SSH_ASKPASS GIT_TERMINAL_PROMPT=1 \
+    git -c core.askPass= -c credential.helper= pull --ff-only origin main
+  if [ -n "$(git status --porcelain)" ]; then
+    git status --short
+    printf '%s\n' 'Checkout has local changes; inspect before running.' >&2
+    exit 1
+  fi
+
+  export JPSIDSTAR_PYTHON=/eos/user/j/jgomespi/.mamba-jpsidstar/envs/python310-jpsidstar/bin/python
+  JPSIDSTAR_SYSTEMATICS="$PWD/runs/validation_20261020T112904Z/efficiency_systematics"
+  PYTHONNOUSERSITE=1 /usr/bin/python3 - "$JPSIDSTAR_SYSTEMATICS" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+notebook = json.loads((root / 'executed.ipynb').read_text())
+if notebook.get('metadata', {}).get('stdlib_execution', {}).get('completed') is not True:
+    raise SystemExit('Covariance notebook is incomplete; use a fresh all run.')
+summary = json.loads((root / 'efficiency_systematics_for_final.json').read_text())
+files = [summary['year_response']['covariance_file'],
+         summary['efficiency_binning']['covariance_file'],
+         summary['combined_efficiency_response_covariance_file']]
+for name in files:
+    path = root / name
+    if not path.is_file() or path.stat().st_size == 0:
+        raise SystemExit('Missing or empty covariance file: ' + str(path))
+print('Completed covariance stage found:', root)
+PY
+
+  mkdir -p logs
+  JPSIDSTAR_RUN="runs/nominal_recovery_$(date -u +%Y%m%dT%H%M%SZ)"
+  JPSIDSTAR_LOG="logs/${JPSIDSTAR_RUN##*/}.log"
+  test ! -e "$JPSIDSTAR_RUN"
+  test ! -e "$JPSIDSTAR_LOG"
+  git rev-parse HEAD > "$JPSIDSTAR_LOG.commit"
+  nohup bash scripts/run_lxplus.sh nominal \
+    --paths "$PWD/config/paths.lxplus.json" \
+    --run-dir "$JPSIDSTAR_RUN" \
+    --systematics-dir "$JPSIDSTAR_SYSTEMATICS" \
+    --mixing-reference rebuilt-772 --hash-mixing \
+    > "$JPSIDSTAR_LOG" 2>&1 < /dev/null &
+  printf '%s\n' "$!" > "$JPSIDSTAR_LOG.pid"
+  printf '%s\n' "$JPSIDSTAR_RUN" > logs/latest_validation_run.txt
+  printf 'HOST=%s\nRUN=%s\nLOG=%s\n' "$(hostname)" "$JPSIDSTAR_RUN" "$JPSIDSTAR_LOG"
+)
+```
 
 ## Owner: inspect the last launched run
 
@@ -112,7 +214,9 @@ import sys
 
 run = Path(sys.argv[1])
 reports = [
-    ('run_status.json', ('completed', 'numerical_validation_passed', 'error')),
+    ('run_status.json', ('status', 'phase', 'host', 'launcher_pid', 'child_pid',
+                         'last_update_utc', 'finished_utc', 'completed',
+                         'numerical_validation_passed', 'error')),
     ('nominal/reproduction_validation_rebuilt_772.json',
      ('current_code_reference_passed', 'historical_result_contract_passed',
       'full_slide_27_reproduced')),
@@ -134,17 +238,43 @@ PY
 )
 ```
 
-If neither report appears, use the same recorded run name to inspect the
-process without assuming that silence means success:
+`run_status.json` now exists during execution. `status: running` and
+`completed: false` are expected while it works; file presence is not a
+completion test. A numeric PID is meaningful only on the recorded launch host.
+To inspect the recorded process, use:
 
 ```bash
 (
-  set -e
+  set -euo pipefail
   cd /afs/cern.ch/user/j/jgomespi/private/workspace/JPsiDstar_Run2
   IFS= read -r JPSIDSTAR_RUN < logs/latest_validation_run.txt
-  ps -p "$(cat "logs/${JPSIDSTAR_RUN##*/}.log.pid")" -o pid,etime,stat,args
+  PYTHONNOUSERSITE=1 /usr/bin/python3 - "$JPSIDSTAR_RUN" <<'PY'
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+
+run = Path(sys.argv[1])
+state = json.loads((run / 'run_status.json').read_text())
+host = state['host']
+if socket.gethostname() != host:
+    raise SystemExit('Connect to the launch host before inspecting its PID: ' + host)
+pid = state.get('child_pid') or state['launcher_pid']
+try:
+    arguments = subprocess.check_output(['ps', '-ww', '-p', str(pid), '-o', 'args='], text=True)
+except subprocess.CalledProcessError:
+    raise SystemExit('Recorded PID is absent; inspect status and retained outputs.')
+if run.name not in arguments:
+    raise SystemExit('Recorded PID belongs to a different process.')
+subprocess.run(['ps', '-ww', '-p', str(pid), '-o', 'pid,ppid,etime,time,pcpu,stat,args'], check=False)
+PY
 )
 ```
+
+For attempts made before live status was added, a missing `run_status.json`
+does not distinguish ongoing computation from an unrecorded interruption.
+Consult the original launch host and preserve the existing output directory.
 
 The computational pass requires `completed: true`,
 `numerical_validation_passed: true` and `current_code_reference_passed: true`.
@@ -211,4 +341,3 @@ Recover or define the combined-result calculation and its shared covariance
 before claiming the final slide is reproduced. Reproduction from raw data also
 needs the exact selected-event and sWeight production provenance resolved.
 The earlier historical-cache mismatch must remain visible in result reports.
-

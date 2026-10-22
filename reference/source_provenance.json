@@ -242,7 +242,9 @@
     "changed_input_rejection": "PASS",
     "mixing_catalog_materialization_and_bad_file_exclusion": "PASS",
     "frozen_mixing_destination_rejection": "PASS",
-    "python_and_shell_syntax": "PASS"
+    "python_and_shell_syntax": "PASS",
+    "latest_full_validation_attempt": "reference/lxplus_validation_20261020_incomplete_20261022.json",
+    "latest_full_validation_outcome": "INCOMPLETE_NO_TERMINAL_RECORD; NOT_ACCEPTED_AS_INDEPENDENT_SECOND_REBUILD"
   },
   "access_portability_update": {
     "date_utc": "2026-10-20",

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "INCOMPLETE_NO_TERMINAL_RECORD",
+  "reported_date": "2026-10-22",
+  "source_commit": "96f054f90bee435de2f2e2313209f7630a655eba",
+  "launch_host": "lxplus9103.cern.ch",
+  "run_directory": "runs/validation_20261020T112904Z",
+  "requested_stage": "all",
+  "mixing_reference": "rebuilt-772",
+  "hash_mixing_requested": true,
+  "evidence_source": "Owner-supplied terminal output; no direct CERN filesystem access by the assistant.",
+  "observed_before_interruption": {
+    "required_imports": "PASS",
+    "root_and_mixing_preflight": "PASS",
+    "root_inputs": 18,
+    "mixing_files": 772,
+    "efficiency_systematics_notebook": "COMPLETED",
+    "last_observed_nominal_cell": 49,
+    "sampled_python_function": "dd_data_stat_ensemble",
+    "sampled_elapsed": "01:48:06"
+  },
+  "observed_on_20261022": {
+    "original_launcher_pid": 2589649,
+    "original_notebook_pid": 2606837,
+    "original_pids_match_run_on_launch_host": false,
+    "outer_log_bytes": 0,
+    "nominal_log_bytes": 0,
+    "run_status_json_present": false,
+    "nominal_validation_json_present": false,
+    "nominal_executed_notebook_present_in_supplied_inventory": false,
+    "efficiency_systematics_executed_notebook_bytes": 198447,
+    "checked_source_commit_matches_launch_record": true,
+    "afs_user_and_work_paths_resolve_to_same_directory": true,
+    "afs_quota_percent_used": 90
+  },
+  "accepted_as_completed_reproduction": false,
+  "numerical_validation_passed": null,
+  "termination_cause": "UNDETERMINED",
+  "afs_cache_hypothesis": "A documented save-on-close behavior can explain differences between nodes while a file remains open; it does not establish why the logs were empty on the original node.",
+  "recovery": {
+    "preserve_original_run": true,
+    "inspect_completed_covariance_notebook_and_bundle_before_reuse": true,
+    "use_new_run_directory": true,
+    "restart_nominal_from_first_cell": true,
+    "automatic_resume_of_python_namespace": false
+  }
+}

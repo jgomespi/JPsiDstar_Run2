@@ -84,6 +84,13 @@ comes from one observed CERN rebuild; rechecking its saved outputs is not a seco
 independent execution. See the guide for the
 quick validation command. The final-slide combination provenance remains pending.
 
+The independent run started on 20 October is recorded as
+[incomplete](reference/lxplus_validation_20261020_incomplete_20261022.json).
+Its completed covariance stage can be checked and reused for a fresh nominal
+run using [the recovery procedure](docs/VALIDATION.md#recover-using-the-completed-covariance-stage).
+The launcher now publishes live status and synchronizes open logs; notebook
+checkpoints preserve completed cells. A fresh CERN numerical pass is still required.
+
 ## Repository origin
 
 This project continues the curated J/psi + D* work previously held on

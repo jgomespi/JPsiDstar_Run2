@@ -2,8 +2,8 @@
 """Execute plain-Python notebook cells without requiring nbformat/nbclient.
 
 This project notebook intentionally contains no magics. The runner executes code
-cells in a shared namespace, captures textual output, persists a partial notebook
-on failure, and writes a normal nbformat JSON file on success.
+cells in a shared namespace, captures textual output, and atomically saves a
+notebook checkpoint after each completed cell and on failure.
 """
 
 from __future__ import annotations
@@ -17,6 +17,8 @@ import sys
 import time
 import traceback
 from pathlib import Path
+
+from durable_io import atomic_json
 
 
 class CapturedLogStream(io.StringIO):
@@ -52,9 +54,7 @@ def stream_output(name: str, text: str) -> dict:
 
 
 def save_notebook(notebook: dict, path: Path) -> None:
-    with path.open("w", encoding="utf-8") as handle:
-        json.dump(notebook, handle, indent=1, ensure_ascii=False)
-        handle.write("\n")
+    atomic_json(path, notebook, indent=1)
 
 
 def main() -> int:
@@ -78,7 +78,16 @@ def main() -> int:
         "started_unix": started,
         "python": sys.version,
         "cwd": os.getcwd(),
+        "completed": False,
+        "last_completed_cell": None,
+        "code_cells_executed": 0,
     }
+    # An executed input notebook must not lend stale output to a new checkpoint.
+    for cell in notebook.get("cells", []):
+        if cell.get("cell_type") == "code":
+            cell["execution_count"] = None
+            cell["outputs"] = []
+    save_notebook(notebook, args.output)
 
     for index, cell in enumerate(notebook.get("cells", [])):
         if cell.get("cell_type") != "code":
@@ -124,6 +133,12 @@ def main() -> int:
         if err_text:
             cell["outputs"].append(stream_output("stderr", err_text))
         print(f"[runner] cell {index} done ({len(out_text)} stdout chars)", flush=True)
+        notebook["metadata"]["stdlib_execution"].update({
+            "last_completed_cell": index,
+            "code_cells_executed": execution_count,
+            "elapsed_seconds": time.time() - started,
+        })
+        save_notebook(notebook, args.output)
 
     notebook["metadata"]["stdlib_execution"].update({
         "completed": True,
@@ -137,4 +152,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
